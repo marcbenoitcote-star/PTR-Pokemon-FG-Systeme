@@ -70,14 +70,24 @@ const replacementSource = fs.readFileSync(
   path.join(systemRoot, "src/module/system/weather-replacement.js"),
   "utf8"
 );
+for (const requiredText of ["legacyWeatherEffectsBackup"]) {
+  if (!replacementSource.includes(requiredText)) {
+    errors.push(`weather replacement is missing ${requiredText}`);
+  }
+}
+
+const requiredModulesSource = fs.readFileSync(
+  path.join(systemRoot, "src/module/system/required-modules.js"),
+  "utf8"
+);
 for (const requiredText of [
-  "legacyWeatherEffectsBackup",
+  "ptr1e-weather-atmosphere",
   "getSceneState",
   "setSceneState",
   "syncManagedEffects"
 ]) {
-  if (!replacementSource.includes(requiredText)) {
-    errors.push(`weather replacement is missing ${requiredText}`);
+  if (!requiredModulesSource.includes(requiredText)) {
+    errors.push(`required-module validation is missing ${requiredText}`);
   }
 }
 

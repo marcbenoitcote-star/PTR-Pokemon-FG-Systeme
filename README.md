@@ -28,6 +28,18 @@ Une fois la première release Pokemon FG publiée, le manifeste d'installation s
 https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/download/system.json
 ```
 
+## Modules Pokemon FG requis
+
+Le système installe et contrôle trois dépendances maintenues séparément :
+
+- `ptr1e-weather-atmosphere` 0.1.6 ou supérieur;
+- `ptr1e-runic-tab` 0.2.0 ou supérieur;
+- `ptr1e-ap-charges` 0.4.4 ou supérieur.
+
+Leur responsabilité, leur politique de mise à jour et la liste des essais
+Foundry sont documentées dans
+[`docs/FG-REQUIRED-MODULES.md`](docs/FG-REQUIRED-MODULES.md).
+
 ## Provenance
 
 Ce projet conserve l'historique et les auteurs du système d'origine. Le dépôt

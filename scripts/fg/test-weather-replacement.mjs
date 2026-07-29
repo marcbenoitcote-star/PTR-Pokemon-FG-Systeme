@@ -16,8 +16,7 @@ try {
   testSettingRegistration();
   await testSuccessfulArchive();
   await testArchiveFailureKeepsLegacyData();
-  await testMissingModuleNotification();
-  console.log(JSON.stringify({ tests: 4, errors: [] }, null, 2));
+  console.log(JSON.stringify({ tests: 3, errors: [] }, null, 2));
 }
 finally {
   console.error = originalConsoleError;
@@ -72,7 +71,7 @@ async function testSuccessfulArchive() {
 
   const backup = values.get("legacyWeatherEffectsBackup");
   assert.equal(backup.archives.length, 1);
-  assert.equal(backup.archives[0].systemVersion, "4.4.3.37-fg.3");
+  assert.equal(backup.archives[0].systemVersion, "4.4.3.37-fg.4");
   assert.deepEqual(backup.archives[0].effects, legacyEffects);
   assert.equal(notifications.warnCalls.length, 1);
   assert.equal(notifications.errorCalls.length, 0);
@@ -105,24 +104,9 @@ async function testArchiveFailureKeepsLegacyData() {
   assert.equal(notifications.errorCalls.length, 1);
 }
 
-async function testMissingModuleNotification() {
-  const values = new Map([
-    ["weatherEffects", []],
-    ["legacyWeatherEffectsBackup", { archives: [] }]
-  ]);
-  const notifications = notificationRecorder();
-  installRuntime({ values, notifications, moduleActive: false });
-
-  await weatherReplacement.initializeWeatherReplacement();
-
-  assert.equal(notifications.errorCalls.length, 1);
-  assert.match(notifications.errorCalls[0][0], /PTU\.FGWeather\.ModuleMissing/);
-}
-
 function installRuntime({
   values,
   notifications,
-  moduleActive = true,
   set = async (key, value) => {
     values.set(key, structuredClone(value));
     return value;
@@ -142,17 +126,7 @@ function installRuntime({
       { id: "gm-a", active: true, isGM: true },
       { id: "gm-b", active: true, isGM: true }
     ],
-    system: { version: "4.4.3.37-fg.3" },
-    modules: new Map([
-      ["ptr1e-weather-atmosphere", { active: moduleActive }]
-    ]),
-    ptrWeatherAtmosphere: moduleActive
-      ? {
-          getSceneState() {},
-          async setSceneState() {},
-          async syncManagedEffects() {}
-        }
-      : undefined,
+    system: { version: "4.4.3.37-fg.4" },
     settings: {
       get: (_namespace, key) => structuredClone(values.get(key)),
       set: (_namespace, key, value) => set(key, value)

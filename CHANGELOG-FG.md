@@ -3,6 +3,18 @@
 Ce journal décrit uniquement les changements propres à Pokemon FG. Les changements
 hérités du projet amont restent documentés dans son historique Git et ses releases.
 
+## 4.4.3.37-fg.4 - 2026-07-29
+
+- Ajout de `ptr1e-runic-tab` 0.2.0 et `ptr1e-ap-charges` 0.4.4 comme modules
+  requis par Pokemon FG.
+- Conservation de la logique Runic et AP/charges dans les modules afin d'éviter
+  les doublons avec le système.
+- Ajout d'un contrôle commun de l'activation, de la version et de l'API des
+  trois modules Pokemon FG requis.
+- Exposition de leur état de compatibilité dans `game.ptu.integrations`.
+- Ajout de tests automatisés, d'une validation croisée des dépôts locaux et
+  d'une liste de vérifications à effectuer dans Foundry.
+
 ## 4.4.3.37-fg.3 - 2026-07-29
 
 - Remplacement du moteur intégré « Weather & Global Effects » par le module
