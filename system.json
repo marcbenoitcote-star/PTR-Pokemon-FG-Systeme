@@ -6,7 +6,7 @@
     "minimum": "13",
     "verified": "14.363"
   },
-  "version": "4.4.3.37-fg.2",
+  "version": "4.4.3.37-fg.3",
   "templateVersion": 2,
   "authors": [
     {
@@ -185,6 +185,19 @@
       "path": "static/lang/es.json"
     }
   ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "ptr1e-weather-atmosphere",
+        "type": "module",
+        "manifest": "https://github.com/marcbenoitcote-star/ptr1e-weather-atmosphere/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "0.1.6",
+          "verified": "0.1.6"
+        }
+      }
+    ]
+  },
   "packFolders": [
     {
       "name": "Rolltables",
@@ -223,5 +236,5 @@
   "url": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme",
   "manifest": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/download/system.json",
   "changelog": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/blob/release/CHANGELOG-FG.md",
-  "download": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/download/4.4.3.37-fg.2/system.zip"
+  "download": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/download/4.4.3.37-fg.3/system.zip"
 }

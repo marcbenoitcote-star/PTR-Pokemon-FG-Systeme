@@ -11,16 +11,6 @@ export const GetSceneControlButtons = {
                 button: true,
                 onClick: game.ptu.macros.pokedex
               }
-              if(game.user.isGM) {
-                hud.tools["weatherButton"] = {
-                  name: "weatherButton",
-                  title: "PTU.WeatherButtonName",
-                  toolclip: { "heading": "PTU.WeatherButtonHintHeading", "items": [ { "content": "PTU.WeatherButtonHintContent" } ]},
-                  icon: "fas fa-cloud-sun-rain",
-                  button: true,
-                  onClick: game.ptu.weather.openWeatherMenu
-                }
-              }
             }
           });
     },

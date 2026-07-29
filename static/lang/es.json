@@ -333,6 +333,11 @@
     "DexButtonHint": "Escanea el pokemon con tu pokédex",
     "SearchButtonName": "Busqueda PTR",
     "SearchButtonHint": "Buscar información en la Base de Datos PTR",
+    "FGWeather": {
+      "ModuleMissing": "PTR1e Weather & Atmosphere Engine es obligatorio, pero falta, está inactivo o es incompatible. Activa ptr1e-weather-atmosphere y vuelve a cargar el mundo.",
+      "LegacyArchived": "Se archivaron {count} efectos heredados de Weather & Global Effects. Vuelve a crear el estado de escena deseado con PTR1e Weather & Atmosphere Engine.",
+      "LegacyArchiveFailed": "No se pudieron archivar los efectos heredados de Weather & Global Effects. La configuración original del mundo no se borró; revisa la consola antes de continuar."
+    },
 
     "AutomationTarget.TARGET": "Objetivo",
     "AutomationTarget.MOVE": "Movimiento",

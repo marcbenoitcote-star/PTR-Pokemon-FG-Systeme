@@ -10,6 +10,7 @@ import { MetagameSettings } from "./metagame.js";
 import { TypeSettings } from "./types.js";
 import { VariantSettings } from "./variant.js";
 import { DevelopmentSettings } from "./development.js";
+import { registerWeatherReplacementSettings } from "../weather-replacement.js";
 
 export function registerSettings() {
     // // game.settings.register("ptu", "errata", {
@@ -103,6 +104,7 @@ export function registerSettings() {
         });
     };
     DevelopmentSettings.registerSettings();
+    registerWeatherReplacementSettings();
 
     game.settings.register("ptu", "leagueBattle", {
         name: "League Battle Initiative",
@@ -288,18 +290,6 @@ export function registerSettings() {
         type: Number,
         requiresReload: true
     });
-
-    game.settings.register("ptu", "weatherEffects", {
-        name: "Weather & Global Effects",
-        scope: "world",
-        config: false,
-        default: [],
-        type: Object,
-        onChange: () => {
-            game.ptu.weather.updateGameState();
-        }
-    });
-
 
     // // game.settings.register("ptu", "nonOwnerCanSeeTabs", {
     // //     name: "Non-owners can see Sheet Tabs",

@@ -191,14 +191,6 @@ const data = {
     "reaction": "PTU.FrequencyModifier.Reaction",
     "interrupt": "PTU.FrequencyModifier.Interrupt"
   },
-  weather: {
-    modeOptions: {
-      "disabled": "PTU.Weather.Mode.Off",
-      "players": "PTU.Weather.Mode.Players",
-      "opposition": "PTU.Weather.Mode.Opposition",
-      "all": "PTU.Weather.Mode.All"
-    }
-  },
   randomNames: {
     "Male": ["Liam", "Noah", "Oliver", "James", "Elijah", "Mateo", "Theodore", "Henry", "Lucas", "William", "Benjamin", "Levi", "Sebastian", "Jack", "Ezra", "Michael", "Daniel", "Leo", "Owen", "Samuel", "Hudson", "Alexander", "Asher", "Luca", "Ethan", "John", "David", "Jackson", "Joseph", "Mason"],
     "Female": ["Olivia", "Emma", "Charlotte", "Amelia", "Sophia", "Mia", "Isabella", "Ava", "Evelyn", "Luna", "Harper", "Sofia", "Camila", "Eleanor", "Elizabeth", "Violet", "Scarlett", "Emily", "Hazel", "Lily", "Gianna", "Aurora", "Penelope", "Aria", "Nora", "Chloe", "Ellie", "Mila", "Avery", "Layla"],
