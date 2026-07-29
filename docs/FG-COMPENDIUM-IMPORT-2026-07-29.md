@@ -107,6 +107,33 @@ Pour terminer ces liens, fournir un export contenant les 13 documents
 personnalisés manquants. `TM103 - Confide` devra faire l'objet d'une décision
 séparée, car le système contient déjà `TM100 - Confide` mais pas `TM103`.
 
+## Sprites Prestige Custom et Delta
+
+Les 313 images ajoutées sous `static/images/sprites/` ont été contrôlées avant
+leur intégration. Parmi elles, 298 étaient des fichiers PNG portant seulement
+l'extension `.webp`; elles ont été converties en WebP lossless. La comparaison
+des pixels RGBA avec les sources a confirmé 298 correspondances exactes. Les 15
+autres images étaient déjà de vrais fichiers WebP.
+
+- 35 sprites `1700` à `1735`, sauf `1708`, correspondent aux Species Delta
+  importées.
+- 15 sprites `1863` à `1877` correspondent aux autres Species Delta importées.
+- Les sprites `3996`, `3997` et `3998` correspondent respectivement à Ironbax,
+  Steelbax et Baxtyrant.
+- Les 260 sprites `1708`, `1856` à `1861`, `1878` à `1889` et `5000` à `5240`
+  sont conservés pour des Species qui ne figurent pas encore dans les sources
+  du compendium.
+
+Le système génère le chemin d'image à partir de `system.number` et du répertoire
+par défaut `systems/ptu/static/images/sprites/`; les 53 correspondances
+existantes ne nécessitent donc aucune URL externe.
+
+Six fiches Prestige Fangame Custom importées n'ont pas encore de sprite portant
+leur numéro : Phantasmo (`6000`), Activa (`6001`), Spectro (`6002`),
+Substitudate (`6004`), Undead Aerodactyl (`6005`) et Undead Kabutops (`6005`).
+Les deux dernières partagent actuellement le même numéro; il faudra confirmer
+le numéro et l'image attendus avant de les corriger.
+
 ## Validation reproductible
 
 Audit structurel des fichiers modifiés depuis `release` :
@@ -139,6 +166,12 @@ npm run build:packs
 - Ouvrir un échantillon de Moves, Feats, Items, Abilities, Effects et Species.
 - Tester les liens des journaux Weather, Crafting Recipes et PTR Rulebook.
 - Tester les évolutions de Delta Popplio, Delta Brionne et Delta Primarina.
+- Générer un Pokémon pour les numéros `1700`, `1877` et `3996`, puis confirmer
+  que l'image et la texture de token utilisent le sprite local attendu.
+- Confirmer l'identité du sprite `1708` et fournir la fiche Species
+  correspondante s'il s'agit bien de Delta Swampert.
+- Fournir ou confirmer les sprites et numéros des six Species Custom `6000` à
+  `6005` encore sans correspondance.
 - Vérifier les résultats des RollTables Foraging, Pickup et TMs.
 - Confirmer que les 67 Berries apparaissent une seule fois avec leur contenu mis
   à jour.
