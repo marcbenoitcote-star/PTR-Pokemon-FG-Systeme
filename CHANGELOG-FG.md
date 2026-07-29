@@ -12,9 +12,11 @@ hérités du projet amont restent documentés dans son historique Git et ses rel
 - Réparation de 66 anciens IDs de références, dont les journaux Crafting Recipes, Weather Playtest et PTR Rulebook.
 - Déduplication de trois entrées strictement identiques dans l'export des Moves.
 - Recensement explicite de 14 dépendances absentes des exports fournis.
-- Ajout de 313 sprites Prestige Custom et Delta au format WebP réel.
-- Liaison immédiate de 53 sprites aux Species importées grâce à leur numéro de
+- Ajout de 319 sprites Prestige Custom et Delta au format WebP réel.
+- Liaison immédiate de 59 sprites aux Species importées grâce à leur numéro de
   Pokédex ; conservation des 260 autres sprites pour les prochains imports.
+- Correction du numéro d'Undead Kabutops de `6005` à `6006`, afin de le
+  distinguer d'Undead Aerodactyl et d'utiliser son propre sprite.
 
 ## 4.4.3.37-fg.1 - 2026-07-29
 
