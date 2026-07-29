@@ -2,21 +2,21 @@
   "name": "Persim Berry",
   "system": {
     "origin": "",
-    "effect": "Cures Confusion. Tier 1.",
+    "effect": "Treat [Bitter + Umami] – A subtle bitterness mellowed by a savory undertone, grounding and quietly restorative.\n\nCures Confusion. Tier 1.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "persim-berry",
-    "contentSet": "",
+    "contentSet": "homebrew",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.11,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:41.715Z",
+        "datetime": "2023-08-16T07:27:02.406Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": null,
+          "foundry": "11.307",
+          "system": "4.0.0.alpha.4"
         }
       }
     },
@@ -27,12 +27,7 @@
     "stackSlugs": false,
     "keywords": [
       "Berry",
-      "Tier 1",
-      "Wild Drop",
-      "Spicy",
-      "Dry",
-      "Sweet",
-      "Sour"
+      "Tier 1"
     ],
     "frequency": {
       "type": "at-will",
@@ -57,6 +52,7 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "150",
@@ -68,29 +64,24 @@
     "useCount": 0
   },
   "type": "item",
-  "img": "systems/ptu/static/images/item_icons/persim berry.webp",
+  "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/persim%20berry.webp",
   "effects": [],
-  "ownership": {
-    "default": 0
-  },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
-      "devNote": "",
       "showInTokenPanel": false
     }
   },
   "_stats": {
-    "systemId": "ptu",
-    "systemVersion": "4.4.3.31",
     "coreVersion": "13.351",
-    "createdTime": 1683368805846,
-    "modifiedTime": 1781458673537,
-    "lastModifiedBy": "ptubuilder000000",
-    "duplicateSource": null,
-    "exportSource": null
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302605740,
+    "modifiedTime": 1785302654018,
+    "lastModifiedBy": "ptubuilder000000"
   },
   "folder": null,
-  "sort": 36000000,
+  "ownership": {
+    "default": 0
+  },
   "_id": "UIukeOUhW7aQKDhe"
 }

@@ -1,0 +1,91 @@
+{
+  "folder": "Rd39quTYoJNVhCNj",
+  "name": "Swordsmanship [UDT]",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may learn two Attacks from the list below under the Tier 1 Attack List. Once you have 5 Swordman Features you may learn two additional Attacks from either the Tier 1 or Tier 2 Attack List. If an Attack has a Prerequisite you must have taken that Path to learn that Attack. You may use these Attacks as a Weapon Attack when wielding Melee Weapons.\n\nTier 1:\nChip Away\nCut\nSlash\nSharpen\nBide (Batto)\nIron Blade (Iaido)\nHorn Attack (Kendo)\nSacred Sword (Knight)\n\nTier 2:\nCrush Claw\nFeint\nLast Resort\nSwords Dance\nEndure (Batto)\nExecution (Iaido)\nRetaliate (Kendo)\nKnightly Sword (Knight)",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "adjustName": true,
+        "flag": "Swarmlord",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "Health"
+          },
+          {
+            "value": "atk",
+            "label": "Attack"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.Swarmlord}.mod",
+        "phase": "applyAEs",
+        "value": "floor(@actor.system.level.current/20)+1",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "swordsmanship-udt",
+    "contentSet": "homebrew",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "Homebrew"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+HP or Attack",
+      "Weapon"
+    ],
+    "frequency": "1 AP – Swift Action",
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Swordman [UDT]"
+    ],
+    "notes": "",
+    "free": false,
+    "class": "Swordman [UDT]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302318619,
+    "modifiedTime": 1785302318619,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "lKSoHnoVGePfXwrl"
+}

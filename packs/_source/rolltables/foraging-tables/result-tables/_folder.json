@@ -1,18 +1,16 @@
 {
-  "name": "Result Tables",
-  "sorting": "a",
-  "folder": "mqKIs6mqiNZSDNbV",
   "type": "RollTable",
-  "_id": "KdbYHm255fVoO8XG",
-  "sort": 100000,
+  "folder": "mqKIs6mqiNZSDNbV",
+  "name": "Result Tables",
   "color": null,
+  "sorting": "a",
+  "description": "",
   "flags": {},
   "_stats": {
+    "coreVersion": "13.351",
     "systemId": "ptu",
-    "systemVersion": "4.0.6",
-    "coreVersion": "11.314",
-    "createdTime": 1697731440320,
-    "modifiedTime": 1704195490950,
-    "lastModifiedBy": "ptubuilder000000"
-  }
+    "systemVersion": "4.4.3.37",
+    "lastModifiedBy": null
+  },
+  "_id": "KdbYHm255fVoO8XG"
 }

@@ -1,0 +1,105 @@
+{
+  "folder": "HpSzdjjtbjHQ3NSe",
+  "name": "Winter's Herald",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "You may learn two Attacks from the list below\nunder the Tier 1 Attack List. \n\nOnce you have 5 Frost Touched Features you may learn two additional Attacks from either the Tier 1 or Tier 2 Attack List. If an Attack has a Prerequisite you must have taken that Path to learn that Attack\n\nTier 1 : \nIce punch, Ice Beam, Snowstorm, Haze, Safeguard (Aurora), Cleansing Aurora (Aurora), Crystal Slash (Frost Knight), Icicle crash (Frost Knight), Frost blast (Frozen Heart), Freeze-Dry (Frozen Heart)\n\nTier 2:\nAvalanche, Blizzard, Hail, Frozen Terrain, Aurora veil (Aurora), Whiteout (Aurora), Frozen Claw (Frost Knight), Icicle Storm (Frost Knight), Glaciate (Frozen Heart), Frost Typhoon (Frozen Heart)\n",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "adjustName": true,
+        "flag": "Swarmlord",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "Health"
+          },
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "def",
+            "label": "Defense"
+          },
+          {
+            "value": "spatk",
+            "label": "SP.Attack"
+          },
+          {
+            "value": "spdef",
+            "label": "SP.Defense"
+          },
+          {
+            "value": "spd",
+            "label": "Speed"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.Swarmlord}.mod",
+        "phase": "applyAEs",
+        "value": "floor(@actor.system.level.current/20)+1",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "winters-herald",
+    "contentSet": "homebrew",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "Homebrew"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": "",
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Frost Touched",
+      "Path skill at Expert"
+    ],
+    "notes": "",
+    "free": false,
+    "class": "Frost Touched [UDT]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302316695,
+    "modifiedTime": 1785302316695,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "hEH26NTDcUNGjten"
+}
