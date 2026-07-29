@@ -3,6 +3,19 @@
 Ce journal décrit uniquement les changements propres à Pokemon FG. Les changements
 hérités du projet amont restent documentés dans son historique Git et ses releases.
 
+## 4.4.3.37-fg.5 - 2026-07-29
+
+- Ajout de `ptr1e-status-afflictions` 0.3.14 comme module obligatoire.
+- Remplacement à l'exécution du flux natif de création et de traitement des
+  19 afflictions gérées, y compris les variantes de Boss.
+- Conservation des mécanismes natifs PTR comme infrastructure et solution de
+  repli pour les statuts qui ne sont pas gérés par le module.
+- Intégration des blessures temporaires, Nonlethal Hit, Double/Five/Ten Strike
+  et du Rule Element `StageCounter`.
+- Validation de l'API complète du module au chargement du monde.
+- Ajout d'une validation croisée du dépôt et d'une liste de tests Foundry
+  couvrant les statuts, compteurs, permissions et automatisations.
+
 ## 4.4.3.37-fg.4 - 2026-07-29
 
 - Ajout de `ptr1e-runic-tab` 0.2.0 et `ptr1e-ap-charges` 0.4.4 comme modules

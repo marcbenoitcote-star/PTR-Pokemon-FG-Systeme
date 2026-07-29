@@ -30,11 +30,12 @@ https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/do
 
 ## Modules Pokemon FG requis
 
-Le système installe et contrôle trois dépendances maintenues séparément :
+Le système installe et contrôle quatre dépendances maintenues séparément :
 
 - `ptr1e-weather-atmosphere` 0.1.6 ou supérieur;
 - `ptr1e-runic-tab` 0.2.0 ou supérieur;
-- `ptr1e-ap-charges` 0.4.4 ou supérieur.
+- `ptr1e-ap-charges` 0.4.4 ou supérieur;
+- `ptr1e-status-afflictions` 0.3.14 ou supérieur.
 
 Leur responsabilité, leur politique de mise à jour et la liste des essais
 Foundry sont documentées dans
