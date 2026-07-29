@@ -1,12 +1,12 @@
 {
   "id": "ptu",
-  "title": "Pokemon Tabletop Reunited",
-  "description": "A re-imagining of the Pokemon Tabletop United TTRPG System now made with FoundryVTT as a central pillar.",
+  "title": "PTR - Pokemon FG Systeme",
+  "description": "Pokemon FG's independently maintained fork of Pokemon Tabletop Reunited for Foundry VTT.",
   "compatibility": {
     "minimum": "13",
     "verified": "14.363"
   },
-  "version": "4.4.3.37",
+  "version": "4.4.3.37-fg.1",
   "templateVersion": 2,
   "authors": [
     {
@@ -38,6 +38,10 @@
     {
       "name": "DylanIsSuperOk",
       "url": "https://github.com/righthandofvecna"
+    },
+    {
+      "name": "Pokemon FG",
+      "url": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme"
     }
   ],
   "esmodules": ["src/ptr.js"],
@@ -216,8 +220,8 @@
     }
   ],
   "background": "systems/ptu/static/images/banner.webp",
-  "url": "https://github.com/righthandofvecna/fvtt-ptr",  
-  "manifest": "https://github.com/righthandofvecna/fvtt-ptr/releases/latest/download/system.json",
-  "changelog": "https://github.com/righthandofvecna/fvtt-ptr/raw/master/changelog.md",
-  "download": "https://github.com/righthandofvecna/fvtt-ptr/releases/download/4.4.3.37/system.zip"
+  "url": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme",
+  "manifest": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/download/system.json",
+  "changelog": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/blob/release/CHANGELOG-FG.md",
+  "download": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/download/4.4.3.37-fg.1/system.zip"
 }

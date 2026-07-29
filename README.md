@@ -3,9 +3,43 @@
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![All Release Downloads](https://img.shields.io/github/downloads/dylanpiera/Foundry-Pokemon-Tabletop-United-System/total.svg)]()
+[![All Release Downloads](https://img.shields.io/github/downloads/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/total.svg)]()
 
-# PTR System
+# PTR - Pokemon FG Systeme
+
+Projet Pokemon FG maintenu indépendamment pour Foundry VTT. La première base est la
+release amont `4.4.3.37` de
+[`righthandofvecna/fvtt-ptr`](https://github.com/righthandofvecna/fvtt-ptr).
+L'identifiant Foundry reste `ptu` afin de conserver la compatibilité avec les mondes
+PTR existants.
+
+## Politique de maintenance
+
+- Les correctifs Pokemon FG sont conservés dans des commits séparés et vérifiables.
+- Les nouvelles releases amont sont comparées avant toute intégration.
+- Un changement amont peut être repris, adapté, reporté ou refusé.
+- Aucune mise à jour amont n'est fusionnée automatiquement dans la branche stable.
+
+## Installation Pokemon FG
+
+Une fois la première release Pokemon FG publiée, le manifeste d'installation sera :
+
+```text
+https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/download/system.json
+```
+
+## Provenance
+
+Ce projet conserve l'historique et les auteurs du système d'origine. Le dépôt
+`upstream` suivi pour les nouveaux correctifs est
+[`righthandofvecna/fvtt-ptr`](https://github.com/righthandofvecna/fvtt-ptr), lui-même
+issu de
+[`pokemon-tabletop-reunited/ptr1e`](https://github.com/pokemon-tabletop-reunited/ptr1e).
+
+---
+
+## Documentation amont
+
 The Pokemon Tabletop Reunited system for FoundryVTT is a continuation of the Pokemon Tabletop United system, with balance changes, and new content, created with FoundryVTT in mind.
 
 Feel free to open an issue or join our [Discord Server](https://discord.gg/ptrfvtt) for any questions & feedback.
@@ -149,9 +183,9 @@ No copyright or trademark infringement is intended in using Pokémon content for
 
 [foundry-shield]: https://img.shields.io/badge/Foundry-v13.348-success
 [foundry-url]: https://foundryvtt.com/
-[forks-shield]: https://img.shields.io/github/forks/dylanpiera/Foundry-Pokemon-Tabletop-United-System.svg
-[forks-url]: https://github.com/dylanpiera/Foundry-Pokemon-Tabletop-United-System/network/members
-[stars-shield]: https://img.shields.io/github/stars/dylanpiera/Foundry-Pokemon-Tabletop-United-System.svg
-[stars-url]: https://github.com/dylanpiera/Foundry-Pokemon-Tabletop-United-System/stargazers
-[issues-shield]: https://img.shields.io/github/issues/dylanpiera/Foundry-Pokemon-Tabletop-United-System.svg
-[issues-url]: https://github.com/dylanpiera/Foundry-Pokemon-Tabletop-United-System/issues
+[forks-shield]: https://img.shields.io/github/forks/marcbenoitcote-star/PTR-Pokemon-FG-Systeme.svg
+[forks-url]: https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/network/members
+[stars-shield]: https://img.shields.io/github/stars/marcbenoitcote-star/PTR-Pokemon-FG-Systeme.svg
+[stars-url]: https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/stargazers
+[issues-shield]: https://img.shields.io/github/issues/marcbenoitcote-star/PTR-Pokemon-FG-Systeme.svg
+[issues-url]: https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/issues
