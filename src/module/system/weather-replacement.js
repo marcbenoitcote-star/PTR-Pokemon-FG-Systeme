@@ -21,8 +21,6 @@ export function registerWeatherReplacementSettings() {
 }
 
 export async function initializeWeatherReplacement() {
-    validateWeatherModule();
-
     if (!isMigrationCoordinator()) return;
 
     try {
@@ -32,25 +30,6 @@ export async function initializeWeatherReplacement() {
         console.error("PTU | Failed to archive legacy Weather & Global Effects.", error);
         ui.notifications.error(game.i18n.localize("PTU.FGWeather.LegacyArchiveFailed"), { permanent: true });
     }
-}
-
-function validateWeatherModule() {
-    if (!game.user.isGM) return;
-
-    const module = game.modules.get(WEATHER_MODULE_ID);
-    const api = game.ptrWeatherAtmosphere;
-    const hasExpectedApi = (
-        typeof api?.getSceneState === "function"
-        && typeof api?.setSceneState === "function"
-        && typeof api?.syncManagedEffects === "function"
-    );
-
-    if (module?.active && hasExpectedApi) return;
-
-    console.error(
-        `PTU | Required module "${WEATHER_MODULE_ID}" is missing, inactive, or does not expose the expected API.`
-    );
-    ui.notifications.error(game.i18n.localize("PTU.FGWeather.ModuleMissing"), { permanent: true });
 }
 
 function isMigrationCoordinator() {

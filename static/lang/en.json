@@ -382,6 +382,9 @@
       "LegacyArchived": "Archived {count} legacy Weather & Global Effects. Recreate the desired scene state with PTR1e Weather & Atmosphere Engine.",
       "LegacyArchiveFailed": "Legacy Weather & Global Effects could not be archived. Their original world setting was not cleared; check the console before continuing."
     },
+    "FGModules": {
+      "RequiredMissing": "Pokemon FG requires the following compatible modules: {modules}. Install or enable them, then reload the world."
+    },
 
     "AutomationTarget.TARGET": "Target",
     "AutomationTarget.MOVE": "Move",

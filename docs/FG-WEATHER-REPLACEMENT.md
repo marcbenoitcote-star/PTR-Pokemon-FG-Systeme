@@ -20,7 +20,8 @@ La version minimale déclarée est `0.1.6`.
 Le système Pokemon FG :
 
 - déclare le module comme dépendance requise dans `system.json`;
-- vérifie au chargement du monde que le module est actif et expose son API;
+- utilise le contrôle commun des modules Pokemon FG pour vérifier son
+  activation, sa version et son API;
 - neutralise complètement l'ancien moteur intégré;
 - archive les anciennes données globales sans essayer de les interpréter.
 
@@ -74,7 +75,7 @@ Tiers, Atmospheres et Blessings du nouveau moteur.
   `flags.ptr1e-weather-atmosphere.managedEffect`.
 - Tester un changement de scène, l'ajout et la suppression d'un Token, ainsi
   qu'un début et une fin de tour.
-- Désactiver temporairement le module dans un monde de test et confirmer
-  l'alerte permanente destinée au MJ.
+- Désactiver temporairement le module dans un monde de test et confirmer que
+  l'alerte commune Pokemon FG identifie précisément la dépendance Weather.
 
 La validation structurelle ne remplace pas ces essais dans un monde Foundry.

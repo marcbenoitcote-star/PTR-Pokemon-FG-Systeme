@@ -17,6 +17,7 @@ import { changeRotomForm } from "./macros/rotom-form-change.js"
 import { TypeMatrix } from "../module/apps/type-matrix.js";
 import { PTUPokemonTrainingSheet } from "../module/apps/pokemon-training/index.js";
 import { PTUXpPoolSheet } from "../module/apps/xp-pool-sheet/sheet.js";
+import { initializeRequiredModuleValidation } from "../module/system/required-modules.js";
 import { initializeWeatherReplacement } from "../module/system/weather-replacement.js";
 
 const GamePTU = {
@@ -80,6 +81,7 @@ const GamePTU = {
     },
     onSetup() {},
     onReady() {
+        initializeRequiredModuleValidation();
         initializeWeatherReplacement();
 
         game.ptu.compendiumBrowser = new CompendiumBrowser();
