@@ -372,24 +372,15 @@
     "Obsessions": "Obsessions",
     "Notes": "Notes",
 
-    "WeatherLabel": "Weather & Global Effects",
-    "WeatherHint": "<h4>Set and edit ongoing weather or other global effects!</h4><p>Create new global effects by dragging any Effect Item onto this window.<br>You can set the weather to apply to 'Players', 'Opposition' or 'All' actors.</p>",
-
     "DexButtonName": "Pokédex",
     "DexButtonHintHeading": "Pokédex",
     "DexButtonHintContent": "Scan the pokemon with your pokédex",
     "SearchButtonName": "PTR Search",
     "SearchButtonHint": "<div class='toolclip'><h4>PTR Search</h4><p>Search the PTR Data Source for information</p></div>",
-    "WeatherButtonName": "Weather & Global Effects Menu",
-    "WeatherButtonHintHeading": "Weather & Global Effects Menu",
-    "WeatherButtonHintContent": "Set and edit ongoing weather or other global effects!",
-    "Weather": {
-      "Mode": {
-        "Off": "Off",
-        "Players": "Players",
-        "Opposition": "Opposition",
-        "All": "All"
-      }
+    "FGWeather": {
+      "ModuleMissing": "PTR1e Weather & Atmosphere Engine is required but is missing, inactive, or incompatible. Enable ptr1e-weather-atmosphere and reload the world.",
+      "LegacyArchived": "Archived {count} legacy Weather & Global Effects. Recreate the desired scene state with PTR1e Weather & Atmosphere Engine.",
+      "LegacyArchiveFailed": "Legacy Weather & Global Effects could not be archived. Their original world setting was not cleared; check the console before continuing."
     },
 
     "AutomationTarget.TARGET": "Target",

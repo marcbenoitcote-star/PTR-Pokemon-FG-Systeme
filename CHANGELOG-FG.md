@@ -3,6 +3,20 @@
 Ce journal décrit uniquement les changements propres à Pokemon FG. Les changements
 hérités du projet amont restent documentés dans son historique Git et ses releases.
 
+## 4.4.3.37-fg.3 - 2026-07-29
+
+- Remplacement du moteur intégré « Weather & Global Effects » par le module
+  requis `ptr1e-weather-atmosphere` 0.1.6 ou supérieur.
+- Suppression du bouton, de l'application et de l'injection synthétique des
+  Rule Elements de l'ancien moteur.
+- Conservation temporaire du réglage `ptu.weatherEffects` uniquement pour
+  archiver les anciennes données avant de le vider.
+- Sauvegarde des anciens effets dans
+  `ptu.legacyWeatherEffectsBackup`; aucune conversion mécanique incertaine
+  vers les familles et Tiers du nouveau moteur n'est effectuée.
+- Ajout d'une alerte permanente pour le MJ lorsque le module requis est absent,
+  inactif ou incompatible.
+
 ## 4.4.3.37-fg.2 - 2026-07-29
 
 - Intégration des six exports de compendium Pokemon FG « Year of Monster ».

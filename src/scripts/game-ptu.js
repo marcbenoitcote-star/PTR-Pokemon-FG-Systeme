@@ -15,9 +15,9 @@ import { pokedex } from "./macros/pokedex.js"
 import { applyRest } from "./macros/rest.js"
 import { changeRotomForm } from "./macros/rotom-form-change.js"
 import { TypeMatrix } from "../module/apps/type-matrix.js";
-import { Weather } from "../module/apps/weather.js";
 import { PTUPokemonTrainingSheet } from "../module/apps/pokemon-training/index.js";
 import { PTUXpPoolSheet } from "../module/apps/xp-pool-sheet/sheet.js";
+import { initializeWeatherReplacement } from "../module/system/weather-replacement.js";
 
 const GamePTU = {
     onInit() {
@@ -44,7 +44,6 @@ const GamePTU = {
                 MigrationRunner,
                 MigrationSummary
             },
-            weather: Weather,
             pokemonTraining: PTUPokemonTrainingSheet,
             xpPoolSheet: PTUXpPoolSheet,
             macros: {
@@ -75,14 +74,14 @@ const GamePTU = {
             github: GithubSyncManager,
         }
 
-        Weather._initializeGlobalEffects();
-
         game.ptu = foundry.utils.mergeObject(game.ptu ?? {}, initData)
 
         CONFIG.PTU.data.typeEffectiveness = game.settings.get("ptu", "type.typeEffectiveness") ?? CONFIG.PTU.data.typeEffectiveness;
     },
     onSetup() {},
     onReady() {
+        initializeWeatherReplacement();
+
         game.ptu.compendiumBrowser = new CompendiumBrowser();
         game.ptu.typeMatrix = new TypeMatrix()
 
