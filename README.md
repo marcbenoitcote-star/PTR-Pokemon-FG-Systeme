@@ -22,11 +22,39 @@ PTR existants.
 
 ## Installation Pokemon FG
 
-Une fois la première release Pokemon FG publiée, le manifeste d'installation sera :
+Le manifeste stable à utiliser dans Foundry VTT est :
 
 ```text
 https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/download/system.json
 ```
+
+Ce lien reste identique pour les futures releases Pokemon FG. Foundry consulte
+le champ `manifest` pour détecter les mises à jour et télécharge ensuite
+l'archive `system.zip` de la version publiée.
+
+### Remplacer righthandofvecna/fvtt-ptr
+
+Pokemon FG conserve l'identifiant système `ptu` afin que les mondes existants
+restent associés au bon système. Il remplace donc l'installation PTR existante;
+les deux versions ne doivent pas être installées en parallèle sous le même
+identifiant.
+
+1. Fermer le monde et effectuer une sauvegarde Foundry complète, au minimum du
+   dossier `Data/worlds`.
+2. Dans l'écran **Setup**, ouvrir **Game Systems**.
+3. Désinstaller uniquement l'ancien système PTR provenant de
+   `righthandofvecna/fvtt-ptr`. Ne pas supprimer le monde.
+4. Cliquer sur **Install System** et coller le manifeste Pokemon FG ci-dessus
+   dans **Manifest URL**.
+5. Installer puis relancer Foundry si l'interface le demande.
+6. Installer ou activer les quatre modules Pokemon FG requis signalés par le
+   système.
+7. Avant d'ouvrir la partie principale, lancer une copie du monde et vérifier
+   que le système affiché est `PTR - Pokemon FG Systeme` en version
+   `4.4.3.37-fg.5`.
+
+La release courante et ses fichiers peuvent aussi être consultés sur la page
+[`4.4.3.37-fg.5`](https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/tag/4.4.3.37-fg.5).
 
 ## Modules Pokemon FG requis
 

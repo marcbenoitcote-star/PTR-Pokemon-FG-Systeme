@@ -10,6 +10,8 @@ on:
         - release
   push:
     branches: [release]
+    paths:
+      - system.json
 
 permissions:
     contents: write
