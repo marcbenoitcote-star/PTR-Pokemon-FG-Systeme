@@ -26,6 +26,24 @@ const requirements = [
     root: path.resolve(process.argv[4] ?? path.join(systemRoot, "..", "ptr1e-ap-charges")),
     api: "game.ptrApCharges",
     sourceMarkers: ["getActorApData", "adjustActorManualAp", "consumeCharge", "spendAP", "resetActorCharges"]
+  },
+  {
+    id: "ptr1e-status-afflictions",
+    minimum: "0.3.14",
+    root: path.resolve(process.argv[5] ?? path.join(systemRoot, "..", "ptr1e-status-afflictions")),
+    api: "game.ptrStatus",
+    sourceMarkers: [
+      "apply",
+      "remove",
+      "setTemporaryInjuries",
+      "getTemporaryInjuries",
+      "setNonlethalHits",
+      "getNonlethalHits",
+      "setStageCounter",
+      "getStageCounter",
+      "createConditionData",
+      "createEffectData"
+    ]
   }
 ];
 const errors = [];

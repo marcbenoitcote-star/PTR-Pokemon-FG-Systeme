@@ -25,6 +25,32 @@ const REQUIRED_MODULES = Object.freeze([
             "spendAP",
             "resetActorCharges"
         ])
+    }),
+    Object.freeze({
+        id: "ptr1e-status-afflictions",
+        title: "PTR1e Status Afflictions",
+        minimum: "0.3.14",
+        api: "ptrStatus",
+        settings: Object.freeze([
+            Object.freeze({
+                namespace: "ptr1e-status-afflictions",
+                key: "enabled",
+                expected: true
+            })
+        ]),
+        methods: Object.freeze([
+            "apply",
+            "remove",
+            "markHeavyShift",
+            "setTemporaryInjuries",
+            "getTemporaryInjuries",
+            "setNonlethalHits",
+            "getNonlethalHits",
+            "setStageCounter",
+            "getStageCounter",
+            "createConditionData",
+            "createEffectData"
+        ])
     })
 ]);
 
@@ -51,6 +77,7 @@ export function initializeRequiredModuleValidation() {
 export function evaluateRequiredModules({
     modules = game.modules,
     apiHost = game,
+    settings = game.settings,
     isNewerVersion = foundry.utils.isNewerVersion
 } = {}) {
     return REQUIRED_MODULES.flatMap(requirement => {
@@ -81,6 +108,23 @@ export function evaluateRequiredModules({
             return [{
                 ...requirement,
                 reason: `incompatible API (${missingMethods.join(", ")})`
+            }];
+        }
+
+        const invalidSettings = (requirement.settings ?? []).filter(setting => {
+            try {
+                return settings?.get?.(setting.namespace, setting.key) !== setting.expected;
+            }
+            catch {
+                return true;
+            }
+        });
+        if (invalidSettings.length > 0) {
+            return [{
+                ...requirement,
+                reason: `required setting disabled (${invalidSettings
+                    .map(setting => `${setting.namespace}.${setting.key}`)
+                    .join(", ")})`
             }];
         }
 

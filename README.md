@@ -30,15 +30,133 @@ https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/do
 
 ## Modules Pokemon FG requis
 
-Le système installe et contrôle trois dépendances maintenues séparément :
+Le système installe et contrôle quatre dépendances maintenues séparément :
 
 - `ptr1e-weather-atmosphere` 0.1.6 ou supérieur;
 - `ptr1e-runic-tab` 0.2.0 ou supérieur;
-- `ptr1e-ap-charges` 0.4.4 ou supérieur.
+- `ptr1e-ap-charges` 0.4.4 ou supérieur;
+- `ptr1e-status-afflictions` 0.3.14 ou supérieur.
 
 Leur responsabilité, leur politique de mise à jour et la liste des essais
 Foundry sont documentées dans
 [`docs/FG-REQUIRED-MODULES.md`](docs/FG-REQUIRED-MODULES.md).
+
+## Notes de patch Pokemon FG
+
+Cette section conserve une trace lisible des ajouts, modifications et retraits
+propres à Pokemon FG. Le journal détaillé et chronologique reste disponible
+dans [`CHANGELOG-FG.md`](CHANGELOG-FG.md).
+
+### 4.4.3.37-fg.5 — Status Afflictions
+
+#### Ajouté
+
+- `ptr1e-status-afflictions` 0.3.14 comme quatrième module obligatoire.
+- Prise en charge des 19 afflictions du module et de leurs variantes de Boss.
+- Temporary Injuries, Nonlethal Hit, Double/Five/Ten Strike et le Rule Element
+  `StageCounter`.
+- Contrôle de l'API `game.ptrStatus`, du réglage principal `enabled`, de la
+  version et de l'activation du module.
+- Validation croisée du dépôt et guide complet de tests Foundry.
+
+#### Modifié
+
+- Le flux natif de création et de traitement des afflictions gérées est
+  remplacé à l'exécution par celui du module.
+- Le système passe à la version `4.4.3.37-fg.5`.
+
+#### Retiré
+
+- Aucun statut natif n'est supprimé. L'infrastructure PTR reste disponible pour
+  les statuts non couverts et comme solution de repli.
+
+### 4.4.3.37-fg.4 — Runic et AP Charges
+
+#### Ajouté
+
+- `ptr1e-runic-tab` 0.2.0 et `ptr1e-ap-charges` 0.4.4 comme modules obligatoires.
+- Contrôle commun de l'activation, de la version et de l'API des modules requis.
+- État de compatibilité public dans `game.ptu.integrations`.
+- Tests automatisés, validation croisée et checklist Foundry.
+
+#### Modifié
+
+- Les fonctions Runic et AP/charges sont déléguées aux modules Pokemon FG.
+- Le système passe à la version `4.4.3.37-fg.4`.
+
+#### Retiré
+
+- Aucun contenu de personnage n'est retiré. La logique n'est pas dupliquée dans
+  le système afin d'éviter les doubles dépenses d'AP ou de charges.
+
+### 4.4.3.37-fg.3 — Weather & Atmosphere
+
+#### Ajouté
+
+- `ptr1e-weather-atmosphere` 0.1.6 comme module obligatoire.
+- Alerte permanente pour le MJ si le module est absent, inactif, trop ancien ou
+  incompatible.
+- Sauvegarde des anciennes données dans `ptu.legacyWeatherEffectsBackup`.
+- Tests du remplacement et procédure de vérification Foundry.
+
+#### Modifié
+
+- Le moteur Weather intégré est remplacé par le moteur de scènes, familles,
+  Tiers et effets gérés par le module.
+- Le réglage historique `ptu.weatherEffects` est conservé temporairement pour
+  sauvegarder puis vider les anciennes données.
+- Le système passe à la version `4.4.3.37-fg.3`.
+
+#### Retiré
+
+- Bouton et application « Weather & Global Effects » de l'ancien système.
+- Injection synthétique des Rule Elements de l'ancien moteur Weather.
+- Conversion automatique incertaine des anciens effets vers les nouvelles
+  familles et nouveaux Tiers.
+
+### 4.4.3.37-fg.2 — Compendiums et sprites Pokemon FG
+
+#### Ajouté
+
+- Six exports « Year of Monster » intégrés aux compendiums système.
+- 2 369 documents ajoutés ou mis à jour dans 11 compendiums.
+- 319 sprites Prestige Custom et Delta au format WebP.
+- Inventaire explicite de 14 références absentes des exports fournis.
+
+#### Modifié
+
+- Routage du pack mixte vers Abilities, Capabilities, Edges, Effects, Poke Edges
+  et Species.
+- Conservation des IDs système et déplacement des documents concernés vers
+  les dossiers UDT.
+- Réparation de 66 anciens IDs de références.
+- Liaison de 59 sprites aux Species importées; les 260 autres sont conservés
+  pour de futurs imports.
+- Numéro d'Undead Kabutops corrigé de `6005` vers `6006`.
+
+#### Retiré
+
+- Trois entrées strictement identiques supprimées de l'export des Moves.
+- Aucun export original fourni par l'utilisateur n'a été modifié.
+
+### 4.4.3.37-fg.1 — Création du projet
+
+#### Ajouté
+
+- Projet indépendant « PTR - Pokemon FG Systeme ».
+- Base synchronisée sur la release amont `4.4.3.37`.
+- Liens Pokemon FG prévus pour le manifeste, les téléchargements et les futures
+  releases.
+
+#### Modifié
+
+- Politique de maintenance indépendante : les changements amont sont comparés
+  et sélectionnés avant intégration.
+- L'identifiant Foundry `ptu` est conservé pour la compatibilité des mondes.
+
+#### Retiré
+
+- Aucun changement mécanique et aucun contenu retiré dans ce premier patch.
 
 ## Provenance
 

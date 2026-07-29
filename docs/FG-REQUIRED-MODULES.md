@@ -1,6 +1,6 @@
 # Modules requis par Pokemon FG
 
-Pokemon FG délègue trois fonctions à des modules séparés et maintenus dans les
+Pokemon FG délègue quatre fonctions à des modules séparés et maintenus dans les
 dépôts Pokemon FG. Ils sont déclarés comme dépendances obligatoires dans
 `system.json`.
 
@@ -9,6 +9,7 @@ dépôts Pokemon FG. Ils sont déclarés comme dépendances obligatoires dans
 | `ptr1e-weather-atmosphere` | `0.1.6` | Weather, atmosphère et effets de scène |
 | `ptr1e-runic-tab` | `0.2.0` | Onglet Runic et équipement enchanté des Trainers |
 | `ptr1e-ap-charges` | `0.4.4` | Affichage AP, Bind/Drain/Temp AP et charges Scene/Daily |
+| `ptr1e-status-afflictions` | `0.3.14` | Afflictions, Boss, blessures temporaires, Nonlethal Hit, Strikes et Stage Counter |
 
 ## Installation
 
@@ -19,8 +20,9 @@ installés manuellement :
 - `https://github.com/marcbenoitcote-star/ptr1e-weather-atmosphere/releases/latest/download/module.json`
 - `https://github.com/marcbenoitcote-star/ptr1e-runic-tab/releases/latest/download/module.json`
 - `https://github.com/marcbenoitcote-star/ptr1e-ap-charges/releases/latest/download/module.json`
+- `https://github.com/marcbenoitcote-star/ptr1e-status-afflictions/releases/latest/download/module.json`
 
-Après l'installation, les trois modules doivent être activés dans le monde.
+Après l'installation, les quatre modules doivent être activés dans le monde.
 Pokemon FG contrôle leur version et leur API au chargement. Le MJ reçoit une
 alerte permanente si un module est absent, inactif, trop ancien ou incompatible.
 Le résultat détaillé est aussi disponible dans :
@@ -60,6 +62,20 @@ Le module reconnaît les Rule Elements `ActionPoint` natifs et ajoute les clés
 Moves pour consommer leurs charges. Le système ne reproduit pas cette logique,
 afin d'éviter une double dépense d'AP ou de charge.
 
+## Intégration Status Afflictions
+
+Status Afflictions remplace à l'exécution le flux de création et de traitement
+des 19 afflictions qu'il gère. Les fichiers natifs PTR restent présents : ils
+servent encore aux autres statuts, au modèle de document Condition et de filet
+de sécurité si le module ne peut pas démarrer. Il ne faut donc pas supprimer
+les définitions natives du système.
+
+Le module conserve ses données dans ses propres flags et expose son API sous
+`game.ptrStatus`. Pokemon FG vérifie l'ensemble de cette API au chargement,
+y compris les blessures temporaires, Nonlethal Hit et Stage Counter. La
+répartition exacte et les essais propres aux statuts sont documentés dans
+[`FG-STATUS-AFFLICTIONS-INTEGRATION.md`](FG-STATUS-AFFLICTIONS-INTEGRATION.md).
+
 ## Politique de mise à jour
 
 Une nouvelle release d'un module n'augmente pas automatiquement la version
@@ -76,11 +92,11 @@ mise à jour non vérifiée obligatoire.
 
 ## Vérifications dans Foundry
 
-- Installer Pokemon FG dans un environnement où les trois modules sont absents
+- Installer Pokemon FG dans un environnement où les quatre modules sont absents
   et vérifier que Foundry signale les dépendances.
-- Activer les trois modules, recharger le monde et vérifier l'absence d'alerte
+- Activer les quatre modules, recharger le monde et vérifier l'absence d'alerte
   Pokemon FG.
-- Vérifier que `game.ptu.integrations` marque les trois modules `active: true`.
+- Vérifier que `game.ptu.integrations` marque les quatre modules `active: true`.
 - Ouvrir une fiche Trainer compacte et vérifier que l'onglet Runic apparaît une
   seule fois entre Moves et Contests.
 - Ajouter plusieurs armes Runic, changer leur orientation et vérifier que les
@@ -94,5 +110,9 @@ mise à jour non vérifiée obligatoire.
 - Utiliser un Move Pokémon chargé depuis la fiche et depuis le chat.
 - Vérifier les remises à zéro Scene, Daily et New Day.
 - Refaire les tests AP avec un joueur propriétaire et avec le MJ.
+- Vérifier que le dossier `PTR Status Afflictions` est créé et que le Token HUD
+  utilise les afflictions du module.
+- Tester une affliction normale et sa variante de Boss, puis les compteurs
+  Temporary Injuries, Nonlethal Hit et Stage Counter.
 - Désactiver chaque module séparément et vérifier que l'alerte indique
   précisément la dépendance concernée.

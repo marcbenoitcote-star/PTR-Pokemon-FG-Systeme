@@ -20,9 +20,10 @@ testRequirements();
 testCompatibleModules();
 testMissingInactiveAndOldModules();
 testIncompatibleApi();
+testRequiredSettings();
 testRuntimeInitialization();
 
-console.log(JSON.stringify({ tests: 5, errors: [] }, null, 2));
+console.log(JSON.stringify({ tests: 6, errors: [] }, null, 2));
 
 function testRequirements() {
   assert.deepEqual(
@@ -42,6 +43,11 @@ function testRequirements() {
         id: "ptr1e-ap-charges",
         minimum: "0.4.4",
         api: "ptrApCharges"
+      },
+      {
+        id: "ptr1e-status-afflictions",
+        minimum: "0.3.14",
+        api: "ptrStatus"
       }
     ]
   );
@@ -72,11 +78,23 @@ function testIncompatibleApi() {
   const runtime = compatibleRuntime();
   delete runtime.apiHost.ptrRunic.setConfig;
   delete runtime.apiHost.ptrApCharges.spendAP;
+  delete runtime.apiHost.ptrStatus.setTemporaryInjuries;
 
   const failures = evaluateRequiredModules(runtime);
-  assert.equal(failures.length, 2);
+  assert.equal(failures.length, 3);
   assert.match(failures[0].reason, /setConfig/);
   assert.match(failures[1].reason, /spendAP/);
+  assert.match(failures[2].reason, /setTemporaryInjuries/);
+}
+
+function testRequiredSettings() {
+  const runtime = compatibleRuntime();
+  runtime.settingValues.set("ptr1e-status-afflictions.enabled", false);
+
+  const failures = evaluateRequiredModules(runtime);
+  assert.equal(failures.length, 1);
+  assert.equal(failures[0].id, "ptr1e-status-afflictions");
+  assert.match(failures[0].reason, /ptr1e-status-afflictions\.enabled/);
 }
 
 function testRuntimeInitialization() {
@@ -101,6 +119,7 @@ function testRuntimeInitialization() {
     globalThis.game = {
       user: { isGM: true },
       modules: runtime.modules,
+      settings: runtime.settings,
       ptu: {},
       i18n: {
         format: (key, data) => `${key}:${data.modules}`
@@ -111,6 +130,7 @@ function testRuntimeInitialization() {
     initializeRequiredModuleValidation();
     assert.equal(errorCalls.length, 0);
     assert.equal(game.ptu.integrations["ptr1e-runic-tab"].active, true);
+    assert.equal(game.ptu.integrations["ptr1e-status-afflictions"].active, true);
 
     game.modules.get("ptr1e-ap-charges").active = false;
     initializeRequiredModuleValidation();
@@ -139,10 +159,24 @@ function compatibleRuntime() {
     requirement.api,
     Object.fromEntries(requirement.methods.map(method => [method, () => {}]))
   ]));
+  const settingValues = new Map();
+  for (const requirement of REQUIRED_MODULES) {
+    for (const setting of requirement.settings ?? []) {
+      settingValues.set(
+        `${setting.namespace}.${setting.key}`,
+        setting.expected
+      );
+    }
+  }
+  const settings = {
+    get: (namespace, key) => settingValues.get(`${namespace}.${key}`)
+  };
 
   return {
     modules,
     apiHost,
+    settings,
+    settingValues,
     isNewerVersion: (candidate, baseline) => compareVersions(candidate, baseline) > 0
   };
 }

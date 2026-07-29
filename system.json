@@ -6,7 +6,7 @@
     "minimum": "13",
     "verified": "14.363"
   },
-  "version": "4.4.3.37-fg.4",
+  "version": "4.4.3.37-fg.5",
   "templateVersion": 2,
   "authors": [
     {
@@ -213,6 +213,15 @@
           "minimum": "0.4.4",
           "verified": "0.4.4"
         }
+      },
+      {
+        "id": "ptr1e-status-afflictions",
+        "type": "module",
+        "manifest": "https://github.com/marcbenoitcote-star/ptr1e-status-afflictions/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "0.3.14",
+          "verified": "0.3.14"
+        }
       }
     ]
   },
@@ -254,5 +263,5 @@
   "url": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme",
   "manifest": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/latest/download/system.json",
   "changelog": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/blob/release/CHANGELOG-FG.md",
-  "download": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/download/4.4.3.37-fg.4/system.zip"
+  "download": "https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/download/4.4.3.37-fg.5/system.zip"
 }
