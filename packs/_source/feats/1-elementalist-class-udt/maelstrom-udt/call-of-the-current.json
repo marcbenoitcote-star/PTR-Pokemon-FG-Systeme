@@ -1,0 +1,104 @@
+{
+  "folder": "K2d7anW5kkaNqPSS",
+  "name": "Call of the Current",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may learn two Attacks from the list below under the Tier 1 Attack List. Once you have 5 [Maelstorm] Features you may learn two additional Attacks from either the Tier 1 or Tier 2 Attack List. \nIf an Attack has a Prerequisite you must have taken that Path to learn that Attack.\n\nTier 1 Moves:\nAqua Tail\nSurf\nRain Dance(Weather Playtest)\nAqua Ring\nBrine(Depths)\nLiquidation(Depths, Waves)\nAqua Infusion(Tides)\nHydro Cleanse(Tides)\nScald(Vapor)\nSteam Blast(Vapor)\nWave Crash(Waves)\n\nTier 2 Moves :\nCrabhammer\nHydro Pump\nTorrential Typhoon\nSoak\nHydro Cannon(Depths)\nRiptide(Depths, Waves)\nSparkling Aria(Tides)\nTidal Surges(Tides)\nGeyser Surge(Vapor)\nWater Spout(Vapor)\nTorpedo Smash(Waves)",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "adjustName": true,
+        "flag": "Swarmlord",
+        "choices": [
+          {
+            "value": "hp",
+            "label": "Health"
+          },
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "def",
+            "label": "Defense"
+          },
+          {
+            "value": "spatk",
+            "label": "SP.Attack"
+          },
+          {
+            "value": "spdef",
+            "label": "SP.Defense"
+          },
+          {
+            "value": "spd",
+            "label": "Speed"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.Swarmlord}.mod",
+        "phase": "applyAEs",
+        "value": "floor(@actor.system.level.current/20)+1",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "call-of-the-current",
+    "contentSet": "homebrew",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "Homebrew"
+    },
+    "stackSlugs": false,
+    "keywords": [],
+    "frequency": "Static",
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Path Skill at Expert"
+    ],
+    "notes": "",
+    "free": false,
+    "class": "Maelstrom [UDT]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302316695,
+    "modifiedTime": 1785302316695,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "2mhEGHGvaI8hxDsM"
+}

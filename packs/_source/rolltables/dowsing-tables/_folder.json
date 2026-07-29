@@ -1,18 +1,18 @@
 {
-  "name": "Dowsing Tables",
-  "sorting": "a",
-  "folder": null,
   "type": "RollTable",
-  "_id": "2QGVmITcIgGCeRtD",
-  "sort": 0,
+  "folder": null,
+  "name": "Dowsing Tables",
   "color": null,
+  "sorting": "a",
+  "description": "",
   "flags": {},
   "_stats": {
+    "coreVersion": "13.351",
     "systemId": "ptu",
-    "systemVersion": "4.0.6",
-    "coreVersion": "11.314",
-    "createdTime": 1704195474029,
-    "modifiedTime": 1704195474029,
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785303469016,
+    "modifiedTime": 1785303469016,
     "lastModifiedBy": "ptubuilder000000"
-  }
+  },
+  "_id": "2QGVmITcIgGCeRtD"
 }

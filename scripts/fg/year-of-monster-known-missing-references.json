@@ -1,0 +1,88 @@
+{
+  "references": [
+    {
+      "pack": "abilities",
+      "id": "1mMBmncywOEakBEy",
+      "expectedName": "Skirmisher [UDT]",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "abilities",
+      "id": "aYAQn0kEw3HYv6Di",
+      "expectedName": "Aura Reader",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "abilities",
+      "id": "BhmXv3i1BPtAynFv",
+      "expectedName": "Clay Creations",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "abilities",
+      "id": "iYJf2zf0hH8wA6oh",
+      "expectedName": "Aura of the Ancients",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "capabilities",
+      "id": "XLC3GiG90uGbuvNg",
+      "expectedName": "Berserker [UDT]",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "effects",
+      "id": "8hrggS6uF7Yw2ZSA",
+      "expectedName": "Grassy Surge [Weather Playtest]",
+      "reason": "Referenced by the supplied ability export but absent from all six supplied exports."
+    },
+    {
+      "pack": "effects",
+      "id": "a7IKyns1PcLLxFAT",
+      "expectedName": "Medic",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "effects",
+      "id": "CxZ1EhXWMxv5LNsE",
+      "expectedName": "Subzero Veil",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    },
+    {
+      "pack": "effects",
+      "id": "Fo1R9XuhY86iNDS3",
+      "expectedName": "Blessing of the Veil [Weather Playtest]",
+      "reason": "Referenced by the supplied ability export but absent from all six supplied exports."
+    },
+    {
+      "pack": "effects",
+      "id": "H0B45wcIdt4sqhx7",
+      "expectedName": "Unknown shared effect",
+      "reason": "Referenced by Insect Cleave, Geode Beam, and Gash, but absent from all six supplied exports."
+    },
+    {
+      "pack": "effects",
+      "id": "zLTR70jozSjQ0rEQ",
+      "expectedName": "Dynamo Conduction [Weather Playtest]",
+      "reason": "Referenced by the supplied ability export but absent from all six supplied exports."
+    },
+    {
+      "pack": "items",
+      "id": "e5yHOYhPrWQb7TuJ",
+      "expectedName": "TM103 - Confide",
+      "reason": "Pre-existing orphan reference in the original system TMs roll table; the supplied item export does not contain this item."
+    },
+    {
+      "pack": "moves",
+      "id": "DRbgw0eV6F1Dwt8s",
+      "expectedName": "Mystic Veil",
+      "reason": "Referenced by the supplied ability export but absent from all six supplied exports."
+    },
+    {
+      "pack": "moves",
+      "id": "gnbUY2mjZTAWNKH0",
+      "expectedName": "Path of the Celestial choice",
+      "reason": "Referenced by the supplied feature export but absent from all six supplied exports."
+    }
+  ]
+}

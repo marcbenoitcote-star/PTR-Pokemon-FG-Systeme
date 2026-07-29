@@ -2,21 +2,21 @@
   "name": "Jaboca Berry",
   "system": {
     "origin": "",
-    "effect": "The foe dealing Physical Damage to the user loses 1/8 of their Maximum HP. Tier 2.",
+    "effect": "Treat [Spicy + Bitter] – A sharp burst of heat layered with an acrid bitterness, leaving a stinging aftertaste.\n\nThe foe dealing Physical Damage to the user loses 1/8 of their Maximum HP. Tier 2.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "jaboca-berry",
-    "contentSet": "",
+    "contentSet": "homebrew",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.11,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:42.373Z",
+        "datetime": "2023-08-16T07:27:02.516Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": null,
+          "foundry": "11.307",
+          "system": "4.0.0.alpha.4"
         }
       }
     },
@@ -27,10 +27,7 @@
     "stackSlugs": false,
     "keywords": [
       "Berry",
-      "Tier 2",
-      "Wild Drop",
-      "Bitter",
-      "Sour"
+      "Tier 2"
     ],
     "frequency": {
       "type": "at-will",
@@ -55,6 +52,7 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "250",
@@ -66,29 +64,24 @@
     "useCount": 0
   },
   "type": "item",
-  "img": "systems/ptu/static/images/item_icons/jaboca berry.webp",
+  "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/jaboca%20berry.webp",
   "effects": [],
-  "ownership": {
-    "default": 0
-  },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
-      "devNote": "",
       "showInTokenPanel": false
     }
   },
   "_stats": {
-    "systemId": "ptu",
-    "systemVersion": "4.4.3.31",
     "coreVersion": "13.351",
-    "createdTime": 1683368799868,
-    "modifiedTime": 1781458406353,
-    "lastModifiedBy": "ptubuilder000000",
-    "duplicateSource": null,
-    "exportSource": null
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302542947,
+    "modifiedTime": 1785302654018,
+    "lastModifiedBy": "ptubuilder000000"
   },
   "folder": null,
-  "sort": 64000000,
+  "ownership": {
+    "default": 0
+  },
   "_id": "v48SW5lvvEUEIvIt"
 }

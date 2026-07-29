@@ -1,0 +1,90 @@
+{
+  "folder": "9YUdAsrZZpkzDfHt",
+  "name": "Ancient Teachings [UDT]",
+  "type": "feat",
+  "img": "/systems/ptu/static/css/images/icons/feat_icon.png",
+  "system": {
+    "origin": "",
+    "effect": "Effect: You may learn two Attacks from the list below under the Tier 1 Attack List. Once you have 5 Ninja Features you may learn two additional Attacks from either the Tier 1 or Tier 2 Attack List. If an Attack has a Prerequisite you must have taken that Path to learn that Attack.\n\nTier 1:\nDouble Team\nPoison Powder\nPoison Fang (Bukijutsu)\nToxic Spikes (Bukijutsu)\nDisable (Fuinjutsu)\nPsycho Cut (Fuinjutsu)\nDevious Strike (Genjutsu)\nShadow Sneak (Genjutsu)\nPursuit (Kinjutsu)\nLash Out (Kinjutsu)\n\nTier 2:\nSubsitute\nToxic\nCross Poison (Bukijutsu)\nAssassinate (Bukijutsu)\nImprison (Fuinjutsu)\nMind Flay (Fuinjutsu)\nHaunting Visage (Genjutsu)\nDeception (Genjutsu)\nScornful Vortex (Kinjutsu)\nDarkest Lariat (Kinjutsu)",
+    "snippet": "",
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "adjustName": true,
+        "flag": "Swarmlord",
+        "choices": [
+          {
+            "value": "atk",
+            "label": "Attack"
+          },
+          {
+            "value": "spd",
+            "label": "Speed"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "predicate": [],
+        "mode": "add",
+        "path": "system.modifiers.baseStats.{item|flags.ptu.rulesSelections.Swarmlord}.mod",
+        "phase": "applyAEs",
+        "value": "floor(@actor.system.level.current/20)+1",
+        "priority": null
+      }
+    ],
+    "enabled": true,
+    "slug": "ancient-teachings-udt",
+    "contentSet": "homebrew",
+    "replacesSlug": "",
+    "schema": {
+      "version": null,
+      "lastMigration": null
+    },
+    "referenceEffect": "",
+    "source": {
+      "value": "Homebrew"
+    },
+    "stackSlugs": false,
+    "keywords": [
+      "+Attack or Speed"
+    ],
+    "frequency": "Static",
+    "actionCost": {
+      "standard": false,
+      "rapid": false,
+      "shift": false,
+      "free": false,
+      "extended": false
+    },
+    "ap": {
+      "cost": 0,
+      "bind": false
+    },
+    "leagueLegal": false,
+    "prerequisites": [
+      "Ninja [UDT]"
+    ],
+    "notes": "",
+    "free": false,
+    "class": "Ninja [UDT]"
+  },
+  "effects": [],
+  "flags": {
+    "ptu": {
+      "showInTokenPanel": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302318619,
+    "modifiedTime": 1785302318619,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "7ft4X56vYq0HPizz"
+}

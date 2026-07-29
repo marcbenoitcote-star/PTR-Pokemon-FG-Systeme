@@ -2,21 +2,21 @@
   "name": "Enigma Berry",
   "system": {
     "origin": "",
-    "effect": "User gains Temporary HP equal to 1/6th of their Max HP when hit by a Super Effective Move. Tier 2.",
+    "effect": "Treat [Umami + Bitter] – A puzzling mix of savory depth and subtle bitterness, leaving a mysterious aftertaste.\n\nUser gains Temporary HP equal to 1/6th of their Max HP when hit by a Super Effective Move. Tier 2.",
     "snippet": "",
     "rules": [],
     "enabled": true,
     "slug": "enigma-berry",
-    "contentSet": "",
+    "contentSet": "homebrew",
     "replacesSlug": "",
     "schema": {
-      "version": 0.116,
+      "version": 0.11,
       "lastMigration": {
-        "datetime": "2026-05-08T00:40:42.327Z",
+        "datetime": "2023-08-16T07:27:02.516Z",
         "version": {
-          "schema": 0.11,
-          "foundry": "13.351",
-          "system": "4.4.3.16"
+          "schema": null,
+          "foundry": "11.307",
+          "system": "4.0.0.alpha.4"
         }
       }
     },
@@ -27,10 +27,7 @@
     "stackSlugs": false,
     "keywords": [
       "Berry",
-      "Tier 2",
-      "Wild Drop",
-      "Spicy",
-      "Dry"
+      "Tier 2"
     ],
     "frequency": {
       "type": "at-will",
@@ -55,6 +52,7 @@
       "cost": 0,
       "bind": false
     },
+    "leagueLegal": false,
     "quantity": "1",
     "category": "",
     "cost": "250",
@@ -66,29 +64,24 @@
     "useCount": 0
   },
   "type": "item",
-  "img": "systems/ptu/static/images/item_icons/enigma berry.webp",
+  "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/enigma%20berry.webp",
   "effects": [],
-  "ownership": {
-    "default": 0
-  },
   "flags": {
     "ptu": {
-      "automationStatus": "needs-automation",
-      "devNote": "",
       "showInTokenPanel": false
     }
   },
   "_stats": {
-    "systemId": "ptu",
-    "systemVersion": "4.4.3.31",
     "coreVersion": "13.351",
-    "createdTime": 1683368847831,
-    "modifiedTime": 1781458371254,
-    "lastModifiedBy": "ptubuilder000000",
-    "duplicateSource": null,
-    "exportSource": null
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785302522863,
+    "modifiedTime": 1785302654018,
+    "lastModifiedBy": "ptubuilder000000"
   },
   "folder": null,
-  "sort": 62800000,
+  "ownership": {
+    "default": 0
+  },
   "_id": "uahYsx6JSnsISmvH"
 }

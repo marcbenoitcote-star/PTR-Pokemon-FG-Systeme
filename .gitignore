@@ -37,5 +37,10 @@ client
 common
 __pycache__
 scripts/*/
+!scripts/fg/
+!scripts/fg/*.mjs
+
+# Local Pokemon FG import sources are copied from user exports and never committed.
+/.fg-imports/
 
 import

@@ -1,0 +1,22 @@
+{
+  "aliases": [
+    {
+      "pack": "journals",
+      "incomingId": "s1YUfOQAthLIQcyB",
+      "targetId": "J4Ck0PpnMEnuX6Ri",
+      "reason": "PTR Weathers V2.5 (Playtest); all 25 referenced JournalEntryPage IDs exist in the exported target journal."
+    },
+    {
+      "pack": "journals",
+      "incomingId": "klJMCQbOAWq5CJ9r",
+      "targetId": "1kvfJueuwEyYK6Wd",
+      "reason": "Crafting Recipes [UDT]; referenced by the 13 Researcher Field of Study features."
+    },
+    {
+      "pack": "journals",
+      "incomingId": "cP772AChmDjr486z",
+      "targetId": "NuifZmyV41EwsMns",
+      "reason": "PTR Rulebook world-copy ID; the referenced page rzEXd4hoGRL4V2AS exists in the system PTR Rulebook as Dark Caves."
+    }
+  ]
+}

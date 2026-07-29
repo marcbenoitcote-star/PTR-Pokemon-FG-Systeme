@@ -1,14 +1,13 @@
 {
   "folder": "KdbYHm255fVoO8XG",
   "name": "Apricorns",
-  "_id": "AqCpXr5kan30Y0OF",
-  "img": "systems/ptu/static/images/item_icons/red%20apricorn.webp",
+  "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/static/images/item_icons/red%20apricorn.webp",
   "description": "",
   "results": [
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/black apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/black%20apricorn.webp",
       "_id": "nbnLWODLkgXkHyO2",
       "range": [
         1,
@@ -17,25 +16,19 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "Black Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.AOpwLlhEyyupgxoQ",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.nbnLWODLkgXkHyO2"
+      "description": ""
     },
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/green apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/green%20apricorn.webp",
       "_id": "agJSj3gwocI9kRCS",
       "range": [
         2,
@@ -44,25 +37,19 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "Green Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.FeuH5JfRj5cyxTJ1",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.agJSj3gwocI9kRCS"
+      "description": ""
     },
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/white apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/white%20apricorn.webp",
       "_id": "hvVd1PQqS0Eu7BPg",
       "range": [
         3,
@@ -71,25 +58,19 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "White Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.GvwXkhjQV22euvVa",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.hvVd1PQqS0Eu7BPg"
+      "description": ""
     },
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/pink apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/pink%20apricorn.webp",
       "_id": "c1FYfJ1xI2wl26hs",
       "range": [
         4,
@@ -98,25 +79,19 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "Pink Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.JPV293LYQNNy5EzX",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.c1FYfJ1xI2wl26hs"
+      "description": ""
     },
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/yellow apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/yellow%20apricorn.webp",
       "_id": "dXGnBFDhfTPFdrhx",
       "range": [
         5,
@@ -125,25 +100,19 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "Yellow Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.Ya2E1j0rYQc8DIzv",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.dXGnBFDhfTPFdrhx"
+      "description": ""
     },
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/blue apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/blue%20apricorn.webp",
       "_id": "f87dacmbF6VyPHQB",
       "range": [
         6,
@@ -152,25 +121,19 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "Blue Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.sVqd4iABHBjGV4ky",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.f87dacmbF6VyPHQB"
+      "description": ""
     },
     {
       "type": "document",
       "weight": 1,
-      "img": "systems/ptu/static/images/item_icons/red apricorn.webp",
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/red%20apricorn.webp",
       "_id": "DSKydDNJgJAoJ83E",
       "range": [
         7,
@@ -179,38 +142,177 @@
       "drawn": false,
       "flags": {},
       "_stats": {
-        "coreVersion": "13.350",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
       },
       "name": "Red Apricorn",
       "documentUuid": "Compendium.ptu.items.Item.uqSBEZvhGjfFx8BI",
-      "description": "",
-      "_key": "!tables.results!AqCpXr5kan30Y0OF.DSKydDNJgJAoJ83E"
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/black%20apricorn.webp",
+      "_id": "nbnLWODLkgXkHyO2",
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "Black Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.AOpwLlhEyyupgxoQ",
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/green%20apricorn.webp",
+      "_id": "agJSj3gwocI9kRCS",
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "Green Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.FeuH5JfRj5cyxTJ1",
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/white%20apricorn.webp",
+      "_id": "hvVd1PQqS0Eu7BPg",
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "White Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.GvwXkhjQV22euvVa",
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/pink%20apricorn.webp",
+      "_id": "c1FYfJ1xI2wl26hs",
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "Pink Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.JPV293LYQNNy5EzX",
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/yellow%20apricorn.webp",
+      "_id": "dXGnBFDhfTPFdrhx",
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "Yellow Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.Ya2E1j0rYQc8DIzv",
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/blue%20apricorn.webp",
+      "_id": "f87dacmbF6VyPHQB",
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "Blue Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.sVqd4iABHBjGV4ky",
+      "description": ""
+    },
+    {
+      "type": "document",
+      "weight": 1,
+      "img": "https://assets.forge-vtt.com/5efcb2fc9eb6b16a04866090/systems/ptu/images/item_icons/red%20apricorn.webp",
+      "_id": "DSKydDNJgJAoJ83E",
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "ptu",
+        "systemVersion": "4.4.3.37",
+        "lastModifiedBy": null
+      },
+      "name": "Red Apricorn",
+      "documentUuid": "Compendium.ptu.items.Item.uqSBEZvhGjfFx8BI",
+      "description": ""
     }
   ],
   "replacement": true,
   "displayRoll": true,
-  "sort": 200000,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "ptu",
+    "systemVersion": "4.4.3.37",
+    "createdTime": 1785303511120,
+    "modifiedTime": 1785303514898,
+    "lastModifiedBy": "ptubuilder000000"
+  },
+  "formula": "1d7",
   "ownership": {
     "default": 0
   },
-  "flags": {},
-  "_stats": {
-    "systemId": "ptu",
-    "systemVersion": "4.2.2",
-    "coreVersion": "13.350",
-    "createdTime": 1697731489761,
-    "modifiedTime": 1710778630470,
-    "lastModifiedBy": "ptubuilder000000",
-    "duplicateSource": null,
-    "exportSource": null
-  },
-  "formula": "1d7"
+  "_id": "AqCpXr5kan30Y0OF"
 }
