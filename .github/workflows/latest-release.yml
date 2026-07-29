@@ -1,6 +1,7 @@
 name: PTR 1e CD
 
 on:
+  workflow_dispatch:
   workflow_run:
     workflows: ["PTR 1e CI"]
     types:
