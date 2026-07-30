@@ -22,8 +22,9 @@ testMissingInactiveAndOldModules();
 testIncompatibleApi();
 testRequiredSettings();
 testRuntimeInitialization();
+testDelayedApiInitialization();
 
-console.log(JSON.stringify({ tests: 6, errors: [] }, null, 2));
+console.log(JSON.stringify({ tests: 7, errors: [] }, null, 2));
 
 function testRequirements() {
   assert.deepEqual(
@@ -143,6 +144,60 @@ function testRuntimeInitialization() {
     initializeRequiredModuleValidation();
     assert.equal(errorCalls.length, 1);
     assert.equal(game.ptu.integrations["ptr1e-ap-charges"].active, true);
+  }
+  finally {
+    globalThis.setTimeout = originalSetTimeout;
+    console.error = originalConsoleError;
+  }
+}
+
+function testDelayedApiInitialization() {
+  const runtime = compatibleRuntime();
+  const originalSetTimeout = globalThis.setTimeout;
+  const originalConsoleError = console.error;
+  const scheduled = [];
+  const errorCalls = [];
+
+  try {
+    globalThis.setTimeout = callback => {
+      scheduled.push(callback);
+      return scheduled.length;
+    };
+    console.error = () => {};
+    globalThis.foundry = {
+      utils: {
+        isNewerVersion: runtime.isNewerVersion
+      }
+    };
+    globalThis.ui = {
+      notifications: {
+        error: (...args) => errorCalls.push(args)
+      }
+    };
+    globalThis.game = {
+      user: { isGM: true },
+      modules: runtime.modules,
+      settings: runtime.settings,
+      ptu: {},
+      i18n: {
+        format: (key, data) => `${key}:${data.modules}`
+      },
+      ...runtime.apiHost
+    };
+
+    delete game.ptrStatus;
+    initializeRequiredModuleValidation({ maxAttempts: 3, retryDelay: 1 });
+    assert.equal(scheduled.length, 1);
+
+    scheduled.shift()();
+    assert.equal(errorCalls.length, 0);
+    assert.equal(scheduled.length, 1);
+    assert.equal(game.ptu.integrations, undefined);
+
+    game.ptrStatus = runtime.apiHost.ptrStatus;
+    scheduled.shift()();
+    assert.equal(errorCalls.length, 0);
+    assert.equal(game.ptu.integrations["ptr1e-status-afflictions"].active, true);
   }
   finally {
     globalThis.setTimeout = originalSetTimeout;

@@ -8,6 +8,9 @@
     "fg:test-weather-replacement": "node ./scripts/fg/test-weather-replacement.mjs",
     "fg:validate-weather-replacement": "node ./scripts/fg/validate-weather-replacement.mjs",
     "fg:validate-status-afflictions": "node ./scripts/fg/validate-status-afflictions-integration.mjs",
+    "fg:test-compendium-browser": "node ./scripts/fg/test-compendium-browser.mjs",
+    "fg:test-migrations": "node ./scripts/fg/test-migration-runner.mjs",
+    "fg:validate-release-layout": "node ./scripts/fg/validate-release-layout.mjs",
     "git:reset-content-sync": "git branch -D content-sync 2>/dev/null || true; git push origin --delete content-sync 2>/dev/null || true; git checkout release; git checkout -b content-sync; git push -u origin content-sync; git checkout release"
   },
   "dependencies": {

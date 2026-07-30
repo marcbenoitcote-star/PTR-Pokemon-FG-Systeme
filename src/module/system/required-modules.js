@@ -54,9 +54,23 @@ const REQUIRED_MODULES = Object.freeze([
     })
 ]);
 
-export function initializeRequiredModuleValidation() {
-    globalThis.setTimeout(() => {
+export function initializeRequiredModuleValidation({
+    maxAttempts = 20,
+    retryDelay = 250
+} = {}) {
+    const validate = attemptsRemaining => {
         const failures = evaluateRequiredModules();
+        if (
+            attemptsRemaining > 1
+            && failures.some(failure => failure.retryable)
+        ) {
+            globalThis.setTimeout(
+                () => validate(attemptsRemaining - 1),
+                retryDelay
+            );
+            return;
+        }
+
         game.ptu.integrations = {
             ...game.ptu.integrations,
             ...buildIntegrationStatus(failures)
@@ -71,7 +85,12 @@ export function initializeRequiredModuleValidation() {
         ui.notifications.error(game.i18n.format("PTU.FGModules.RequiredMissing", {
             modules
         }), { permanent: true });
-    }, 0);
+    };
+
+    globalThis.setTimeout(
+        () => validate(Math.max(1, Number(maxAttempts) || 1)),
+        0
+    );
 }
 
 export function evaluateRequiredModules({
@@ -107,7 +126,8 @@ export function evaluateRequiredModules({
         if (missingMethods.length > 0) {
             return [{
                 ...requirement,
-                reason: `incompatible API (${missingMethods.join(", ")})`
+                reason: `incompatible API (${missingMethods.join(", ")})`,
+                retryable: true
             }];
         }
 

@@ -10,18 +10,44 @@ jobs:
     if: github.event.repository.fork == false
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
+
+    - name: Use Node.js 24.x
+      uses: actions/setup-node@v4
+      with:
+        node-version: 24.x
+
+    - name: Install build dependencies
+      run: |
+        npm ci
+        sudo apt-get install -y p7zip-full
+
+    - name: Build compendium packs
+      run: npm run build:packs
+
+    - name: Compile LESS to CSS
+      run: npx lessc less/main.less static/css/main.css
+
+    - name: Prepare legacy compatibility assets
+      run: |
+        cp -r static/css css
+        mkdir -p images
+        cp -r static/images/item_icons images/item_icons
+
+    - name: Validate release layout
+      run: npm run fg:validate-release-layout
 
     # create a zip file with all files required by the system to add to the release
     - name: Zip Files
       working-directory: ./
-      run: zip -r ./system.zip ./*
+      run: |
+        7z a -tzip system.zip ./* -x!packs/_source -x!.github -x!.vscode -x!node_modules -x!package.json -x!less -x!package-lock.json -x!scripts -x!utils
 
     # Get the version from 'system.json'
     - name: Get Version
       shell: bash
       id: get-version
-      run: echo "::set-output name=version::$(node ./.github/workflows/get-version.js)"
+      run: echo "version=$(node ./.github/workflows/get-version.js)" >> "$GITHUB_OUTPUT"
 
     # Create a release for this specific version
     - name: Create Release

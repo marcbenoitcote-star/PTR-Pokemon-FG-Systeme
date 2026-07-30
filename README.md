@@ -51,10 +51,10 @@ identifiant.
    système.
 7. Avant d'ouvrir la partie principale, lancer une copie du monde et vérifier
    que le système affiché est `PTR - Pokemon FG Systeme` en version
-   `4.4.3.37-fg.5`.
+   `4.4.3.37-fg.6`.
 
 La release courante et ses fichiers peuvent aussi être consultés sur la page
-[`4.4.3.37-fg.5`](https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/tag/4.4.3.37-fg.5).
+[`4.4.3.37-fg.6`](https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/tag/4.4.3.37-fg.6).
 
 ## Modules Pokemon FG requis
 
@@ -74,6 +74,53 @@ Foundry sont documentées dans
 Cette section conserve une trace lisible des ajouts, modifications et retraits
 propres à Pokemon FG. Le journal détaillé et chronologique reste disponible
 dans [`CHANGELOG-FG.md`](CHANGELOG-FG.md).
+
+### 4.4.3.37-fg.6 — Compendium Browser et démarrage des modules
+
+#### Ajouté
+
+- Écran de chargement pendant l'initialisation des onglets de compendium
+  volumineux.
+- Validation automatique de la structure de la release afin d'empêcher le
+  retour des images dupliquées et des fichiers de développement dans le ZIP.
+- Progression visible pendant la migration des tokens de scène et bilan
+  chronométré de chaque phase dans la console.
+- Compteur visible du nombre de résultats affichés et du total disponible, avec
+  une indication de défilement pour charger les résultats suivants.
+- Message explicite lorsqu'aucune entrée ne correspond aux filtres ou lorsque
+  les packs de la catégorie sont désactivés.
+- Test de régression dédié au tri des classes et aux métadonnées UDT.
+- Rapport de l'audit Foundry réel dans
+  [`docs/FG-LIVE-AUDIT-2026-07-29.md`](docs/FG-LIVE-AUDIT-2026-07-29.md).
+- Rapport de mesure avant/après dans
+  [`docs/FG-SYSTEM-OPTIMIZATION-2026-07-29.md`](docs/FG-SYSTEM-OPTIMIZATION-2026-07-29.md).
+
+#### Modifié
+
+- L'archive système locale de validation passe de 160,38 Mio à 87,92 Mio :
+  72,46 Mio et 45,2 % économisés sans retirer de contenu.
+- Les workflows stable et prérelease ne dupliquent plus l'ensemble des images;
+  seuls les anciens `item_icons` restent copiés pour la compatibilité.
+- Le Compendium Browser met en cache ses résultats filtrés et triés pendant le
+  défilement, rend les fiches visibles en parallèle et réutilise les sources de
+  packs déjà calculées.
+- Le moteur de migration ignore les gestionnaires vides et ne parcourt les
+  Journals, Macros, RollTables, Users et Tokens que lorsqu'une migration
+  correspondante existe.
+- Le filtre **Class** de l'onglet Features est ouvert par défaut afin de rendre
+  les classes `[UDT]` immédiatement visibles.
+- Le tri par classe groupe désormais chaque classe avec ses Features et place
+  le document de classe avant ses Features.
+- `Passing Waltz [UDT]` et `Graceful Stance` sont reliés respectivement à
+  `Dancer [UDT]` et `Tactician [UDT]`.
+- La validation des modules requis attend jusqu'à cinq secondes les API
+  initialisées tardivement avant d'afficher une erreur permanente.
+- Le système passe à la version `4.4.3.37-fg.6`.
+
+#### Retiré
+
+- Aucun contenu ni module n'est retiré. Seules les copies redondantes et les
+  sources de développement inutiles à l'exécution sont retirées du ZIP.
 
 ### 4.4.3.37-fg.5 — Status Afflictions
 

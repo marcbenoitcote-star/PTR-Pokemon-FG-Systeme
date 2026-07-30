@@ -23,6 +23,19 @@ class MigrationRunnerBase {
     }
 
     /**
+     * Test whether a migration implements a handler instead of inheriting the
+     * asynchronous no-op from MigrationBase.
+     * @param {MigrationBase} migration
+     * @param {keyof MigrationBase} handlerName
+     * @returns {boolean}
+     */
+    static hasMigrationHandler(migration, handlerName) {
+        const handler = migration?.[handlerName];
+        const baseHandler = MigrationBase.prototype[handlerName];
+        return typeof handler === "function" && handler !== baseHandler;
+    }
+
+    /**
      * @param {number} currentVersion 
      * @returns boolean
      */
@@ -74,17 +87,23 @@ class MigrationRunnerBase {
      */
     async getUpdatedActor(actorSource, migrations) {
         const currentActor = foundry.utils.deepClone(actorSource);
-
-        for (const migration of migrations) {
+        const preUpdateItemMigrations = migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "preUpdateItem")
+        );
+        for (const migration of preUpdateItemMigrations) {
             for (const currentItem of currentActor.items) {
-                await migration.preUpdateItem?.(currentItem, currentActor);
+                await migration.preUpdateItem(currentItem, currentActor);
             }
         }
 
         for (const migration of migrations) {
-            await migration.updateActor?.(currentActor);
-            for (const currentItem of currentActor.items) {
-                await migration.updateItem?.(currentItem, currentActor);
+            if (this.constructor.hasMigrationHandler(migration, "updateActor")) {
+                await migration.updateActor(currentActor);
+            }
+            if (this.constructor.hasMigrationHandler(migration, "updateItem")) {
+                for (const currentItem of currentActor.items) {
+                    await migration.updateItem(currentItem, currentActor);
+                }
             }
         }
 
@@ -107,13 +126,19 @@ class MigrationRunnerBase {
      */
     async getUpdatedItem(itemSource, migrations) {
         const current = foundry.utils.deepClone(itemSource);
+        const preUpdateItemMigrations = migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "preUpdateItem")
+        );
+        const updateItemMigrations = migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateItem")
+        );
 
-        for (const migration of migrations) {
-            await migration.preUpdateItem?.(current);
+        for (const migration of preUpdateItemMigrations) {
+            await migration.preUpdateItem(current);
         }
 
-        for (const migration of migrations) {
-            await migration.updateItem?.(current);
+        for (const migration of updateItemMigrations) {
+            await migration.updateItem(current);
         }
 
         if(itemSource.type === "dexentry") return current;
@@ -129,9 +154,11 @@ class MigrationRunnerBase {
     async getUpdatedTable(tableSource, migrations) {
         const current = foundry.utils.deepClone(tableSource);
 
-        for (const migration of migrations) {
+        for (const migration of migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateTable")
+        )) {
             try {
-                await migration.updateTable?.(current);
+                await migration.updateTable(current);
             } catch (err) {
                 console.error(err);
             }
@@ -147,9 +174,11 @@ class MigrationRunnerBase {
     async getUpdatedMacro(macroSource, migrations) {
         const current = foundry.utils.deepClone(macroSource);
 
-        for (const migration of migrations) {
+        for (const migration of migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateMacro")
+        )) {
             try {
-                await migration.updateMacro?.(current);
+                await migration.updateMacro(current);
             } catch (err) {
                 console.error(err);
             }
@@ -165,9 +194,11 @@ class MigrationRunnerBase {
     async getUpdatedJournalEntry(journalSource, migrations) {
         const clone = foundry.utils.deepClone(journalSource);
 
-        for (const migration of migrations) {
+        for (const migration of migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateJournalEntry")
+        )) {
             try {
-                await migration.updateJournalEntry?.(clone);
+                await migration.updateJournalEntry(clone);
             } catch (err) {
                 console.error(err);
             }
@@ -182,8 +213,10 @@ class MigrationRunnerBase {
      */
     async getUpdatedToken(token, migrations) {
         const current = token.toObject();
-        for (const migration of migrations) {
-            await migration.updateToken?.(current, token.actor, token.scene);
+        for (const migration of migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateToken")
+        )) {
+            await migration.updateToken(current, token.actor, token.scene);
         }
 
         return current;
@@ -195,9 +228,11 @@ class MigrationRunnerBase {
      */
     async getUpdatedUser(userData, migrations) {
         const current = foundry.utils.deepClone(userData);
-        for (const migration of migrations) {
+        for (const migration of migrations.filter(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateUser")
+        )) {
             try {
-                await migration.updateUser?.(current);
+                await migration.updateUser(current);
             } catch (err) {
                 console.error(err);
             }

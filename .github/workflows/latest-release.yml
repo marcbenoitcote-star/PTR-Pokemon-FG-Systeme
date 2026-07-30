@@ -41,10 +41,14 @@ jobs:
                   npm install -g less
                   lessc less/main.less static/css/main.css
 
-            - name: Copy CSS and Images to root
+            - name: Prepare legacy compatibility assets
               run: |
                   cp -r static/css css
-                  cp -r static/images images
+                  mkdir -p images
+                  cp -r static/images/item_icons images/item_icons
+
+            - name: Validate release layout
+              run: npm run fg:validate-release-layout
   
             - name: Update Manifest
               run: |

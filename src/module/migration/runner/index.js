@@ -57,6 +57,7 @@ class MigrationRunner extends MigrationRunnerBase {
         const DocumentClass = collection.documentClass;
         const pack = "metadata" in collection ? collection.metadata.id : null;
         const updateGroup = [];
+        const statistics = { processed: 0, updated: 0 };
 
         if(collection.contents?.length && this.progress) {
             this.progress.steps = collection.contents.length;
@@ -65,6 +66,7 @@ class MigrationRunner extends MigrationRunnerBase {
         }
 
         for (const document of collection.contents) {
+            statistics.processed++;
             this.progress?.advance(game.i18n.format("PTU.Migrations.Progress.Progress", {phase: this.progress?.phase, phases: this.progress?.phases}));
             if (updateGroup.length === 50) {
                 try {
@@ -79,7 +81,10 @@ class MigrationRunner extends MigrationRunnerBase {
                 "items" in document
                     ? await this.#migrateActor(migrations, document, { pack })
                     : await this.#migrateItem(migrations, document, { pack });
-            if (updated) updateGroup.push(updated);
+            if (updated) {
+                updateGroup.push(updated);
+                statistics.updated++;
+            }
         }
         if (updateGroup.length > 0) {
             try {
@@ -88,6 +93,7 @@ class MigrationRunner extends MigrationRunnerBase {
                 console.warn(error);
             }
         }
+        return statistics;
     }
 
     /**
@@ -180,7 +186,9 @@ class MigrationRunner extends MigrationRunnerBase {
      * @param {string} options.pack
      */
     async #migrateWorldJournalEntry(journalEntry, migrations) {
-        if (!migrations.some((migration) => !!migration.updateJournalEntry)) return;
+        if (!migrations.some(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateJournalEntry")
+        )) return;
 
         try {
             const updated = await this.getUpdatedJournalEntry(journalEntry.toObject(), migrations);
@@ -200,7 +208,9 @@ class MigrationRunner extends MigrationRunnerBase {
      * @param {string} options.pack
      */
     async #migrateWorldMacro(macro, migrations) {
-        if (!migrations.some((migration) => !!migration.updateMacro)) return;
+        if (!migrations.some(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateMacro")
+        )) return;
 
         try {
             const updatedMacro = await this.getUpdatedMacro(macro.toObject(), migrations);
@@ -220,7 +230,9 @@ class MigrationRunner extends MigrationRunnerBase {
      * @param {string} options.pack
      */
     async #migrateWorldTable(table, migrations) {
-        if (!migrations.some((migration) => !!migration.updateTable)) return;
+        if (!migrations.some(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateTable")
+        )) return;
 
         try {
             const updatedMacro = await this.getUpdatedTable(table.toObject(), migrations);
@@ -240,8 +252,6 @@ class MigrationRunner extends MigrationRunnerBase {
      * @param {string} options.pack
      */
     async #migrateSceneToken(token, migrations) {
-        if (!migrations.some((migration) => !!migration.updateToken)) return token.toObject();
-
         try {
             const updatedToken = await this.getUpdatedToken(token, migrations);
             const changes = foundry.utils.diffObject(token.toObject(), updatedToken);
@@ -267,7 +277,9 @@ class MigrationRunner extends MigrationRunnerBase {
      * @param {string} options.pack
      */
     async #migrateUser(user, migrations) {
-        if (!migrations.some((migration) => !!migration.updateUser)) return;
+        if (!migrations.some(migration =>
+            this.constructor.hasMigrationHandler(migration, "updateUser")
+        )) return;
 
         try {
             const baseUser = user.toObject();
@@ -308,71 +320,133 @@ class MigrationRunner extends MigrationRunnerBase {
      */
     async runMigrations(migrations) {
         if (migrations.length === 0) return;
+        const startedAt = globalThis.performance?.now?.() ?? Date.now();
+        const hasHandler = handlerName => migrations.some(migration =>
+            this.constructor.hasMigrationHandler(migration, handlerName)
+        );
+        const statistics = {
+            versions: migrations.map(migration => migration.version),
+            actors: null,
+            items: null,
+            journalEntries: 0,
+            macros: 0,
+            rollTables: 0,
+            users: 0,
+            tokens: 0,
+            syntheticActors: 0,
+            rejectedOperations: 0
+        };
 
         // Migrate World Actors
-        await this.#migrateDocuments(game.actors, migrations);
+        statistics.actors = await this.#migrateDocuments(game.actors, migrations);
 
         // Migrate World Items
-        await this.#migrateDocuments(game.items, migrations);
+        statistics.items = await this.#migrateDocuments(game.items, migrations);
 
         // Migrate world journal entries
-        for (const entry of game.journal) {
-            await this.#migrateWorldJournalEntry(entry, migrations);
+        if (hasHandler("updateJournalEntry")) {
+            for (const entry of game.journal) {
+                await this.#migrateWorldJournalEntry(entry, migrations);
+                statistics.journalEntries++;
+            }
         }
 
         const promises = [];
         // Migrate World Macros
-        for (const macro of game.macros) {
-            promises.push(this.#migrateWorldMacro(macro, migrations));
+        if (hasHandler("updateMacro")) {
+            for (const macro of game.macros) {
+                promises.push(this.#migrateWorldMacro(macro, migrations));
+                statistics.macros++;
+            }
         }
 
         // Migrate World RollTables
-        for (const table of game.tables) {
-            promises.push(this.#migrateWorldTable(table, migrations));
+        if (hasHandler("updateTable")) {
+            for (const table of game.tables) {
+                promises.push(this.#migrateWorldTable(table, migrations));
+                statistics.rollTables++;
+            }
         }
 
-        for (const user of game.users) {
-            promises.push(this.#migrateUser(user, migrations));
+        if (hasHandler("updateUser")) {
+            for (const user of game.users) {
+                promises.push(this.#migrateUser(user, migrations));
+                statistics.users++;
+            }
         }
 
         // call the free-form migration function. can really do anything
         for (const migration of migrations) {
-            if (migration.migrate) promises.push(migration.migrate());
+            if (this.constructor.hasMigrationHandler(migration, "migrate")) {
+                promises.push(migration.migrate());
+            }
         }
 
         // Then we should wait for the promises to complete before updating the tokens
         // because the unlinked tokens might not need to be updated anymore since they
         // base their data on global actors
-        await Promise.allSettled(promises);
+        const settledOperations = await Promise.allSettled(promises);
+        statistics.rejectedOperations = settledOperations.filter(result => result.status === "rejected").length;
 
         // Migrate tokens and synthetic actors
-        for (const scene of game.scenes) {
-            for (const token of scene.tokens) {
-                const { actor } = token;
-                if (!actor) continue;
+        const hasTokenMigrations = hasHandler("updateToken");
+        const hasSyntheticActorMigrations = ["preUpdateItem", "updateActor", "updateItem"].some(hasHandler);
+        if (hasTokenMigrations || hasSyntheticActorMigrations) {
+            const tokenCount = game.scenes.reduce(
+                (total, scene) => total + (scene.tokens?.size ?? scene.tokens?.length ?? 0),
+                0
+            );
+            if (tokenCount > 0 && this.progress) {
+                this.progress.steps = tokenCount;
+                this.progress.counter = -1;
+                this.progress.advance(game.i18n.format("PTU.Migrations.Progress.Progress", {
+                    phase: this.progress.phase,
+                    phases: this.progress.phases
+                }));
+            }
 
-                const wasSuccessful = !!(await this.#migrateSceneToken(token, migrations));
-                if (!wasSuccessful) continue;
+            for (const scene of game.scenes) {
+                for (const token of scene.tokens) {
+                    statistics.tokens++;
+                    this.progress?.advance(game.i18n.format("PTU.Migrations.Progress.Progress", {
+                        phase: this.progress?.phase,
+                        phases: this.progress?.phases
+                    }));
 
-                // Only migrate if the synthetic actor has replaced migratable data
-                const hasMigratableData =
-                    token._source.delta && (
-                        !!token._source.delta.flags?.ptu ||
-                        Object.keys(token._source.delta).some((k) => ["items", "system"].includes(k))
-                    );
+                    const { actor } = token;
+                    if (!actor) continue;
 
-                if (actor.isToken && hasMigratableData) {
-                    const updated = await this.#migrateActor(migrations, actor);
-                    if (updated) {
-                        try {
-                            await actor.update(updated);
-                        } catch (error) {
-                            console.warn(error);
+                    if (hasTokenMigrations) {
+                        const wasSuccessful = !!(await this.#migrateSceneToken(token, migrations));
+                        if (!wasSuccessful) continue;
+                    }
+
+                    // Only migrate if the synthetic actor has replaced migratable data
+                    const hasMigratableData =
+                        token._source.delta && (
+                            !!token._source.delta.flags?.ptu ||
+                            Object.keys(token._source.delta).some((k) => ["items", "system"].includes(k))
+                        );
+
+                    if (hasSyntheticActorMigrations && actor.isToken && hasMigratableData) {
+                        const updated = await this.#migrateActor(migrations, actor);
+                        if (updated) {
+                            try {
+                                await actor.update(updated);
+                                statistics.syntheticActors++;
+                            } catch (error) {
+                                console.warn(error);
+                            }
                         }
                     }
                 }
             }
         }
+
+        const completedAt = globalThis.performance?.now?.() ?? Date.now();
+        statistics.durationMs = Math.round(completedAt - startedAt);
+        console.info("PTU System | Migration phase completed", statistics);
+        return statistics;
     }
 
     async runMigration(force = false) {

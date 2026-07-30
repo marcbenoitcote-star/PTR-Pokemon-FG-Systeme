@@ -3,6 +3,44 @@
 Ce journal décrit uniquement les changements propres à Pokemon FG. Les changements
 hérités du projet amont restent documentés dans son historique Git et ses releases.
 
+## 4.4.3.37-fg.6 - 2026-07-29
+
+- Réduction de l'archive système publiée de 160,38 Mio à 87,92 Mio lors de la
+  construction locale de validation, soit une réduction mesurée de 45,2 %.
+- Suppression de 72,14 Mio d'images dupliquées dans le paquet tout en
+  conservant les anciens `item_icons` nécessaires aux mondes existants.
+- Harmonisation des workflows de release stable et de prérelease afin
+  d'exclure les sources de compendium, outils de développement et dépendances.
+- Ajout d'une validation automatique de la disposition de l'archive avant
+  publication.
+- Mise en cache des résultats filtrés et triés du Compendium Browser pendant le
+  défilement et rendu parallèle des résultats visibles.
+- Mise en cache de la liste des sources de compendium tant que la sélection des
+  packs ne change pas.
+- Optimisation du moteur de migration : les gestionnaires vides hérités ne sont
+  plus exécutés des milliers de fois et les Journals, Macros, RollTables, Users
+  ou Tokens ne sont parcourus que lorsqu'une migration les concerne.
+- Ajout d'une progression dédiée aux tokens de scène et d'un bilan chronométré
+  de chaque phase de migration dans la console.
+- Ajout de tests de régression pour le cache du Compendium Browser, le rendu
+  parallèle, le moteur de migration et la structure de la release.
+- Ouverture par défaut du filtre **Class** dans le Compendium Browser afin de
+  rendre les classes UDT immédiatement accessibles.
+- Correction du tri par classe : chaque document de classe précède maintenant
+  ses propres Features sans séparer les classes de leurs groupes.
+- Ajout d'un écran de chargement, d'un compteur `affichés/total` et d'un message
+  explicite lorsque les filtres ou packs actifs ne donnent aucun résultat.
+- Ajout des métadonnées de classe manquantes pour `Passing Waltz [UDT]` et
+  `Graceful Stance`.
+- Ajout d'une fenêtre de cinq secondes à la validation des modules requis pour
+  éviter une fausse incompatibilité lorsqu'une API termine son initialisation
+  juste après le hook `ready`.
+- Ajout de tests de régression pour le Compendium Browser et l'initialisation
+  différée des API de modules.
+- Documentation de l'audit réel effectué dans un monde Foundry léger.
+- Documentation des mesures d'optimisation dans
+  `docs/FG-SYSTEM-OPTIMIZATION-2026-07-29.md`.
+
 ## 4.4.3.37-fg.5 - 2026-07-29
 
 - Ajout de `ptr1e-status-afflictions` 0.3.14 comme module obligatoire.

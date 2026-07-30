@@ -19,6 +19,8 @@ export class CompendiumBrowserTab {
         this.indexData = [];
         this.defaultFilterData = null;
         this.filterData = null;
+        this.resultCacheKey = null;
+        this.resultCache = [];
     }
 
     /**
@@ -68,6 +70,8 @@ export class CompendiumBrowserTab {
         })
         this.searchEngine.addAll(this.indexData);
         this.defaultFilterData = foundry.utils.deepClone(this.filterData);
+        this.resultCacheKey = null;
+        this.resultCache = [];
         this.isInitialized = true;
     }
 
@@ -87,16 +91,21 @@ export class CompendiumBrowserTab {
     getIndexData(start) {
         if (!this.isInitialized) throw new Error("Cannot get index data before initializing");
 
-        const currentIndex = (() => {
+        const resultCacheKey = JSON.stringify(this.filterData);
+        if (this.resultCacheKey !== resultCacheKey) {
             const searchText = this.filterData.search.text;
             if (searchText) {
                 const searchResult = this.searchEngine.search(searchText);
-                return this.sortResult(searchResult.filter(this.filterIndexData.bind(this)));
+                this.resultCache = this.sortResult(searchResult.filter(this.filterIndexData.bind(this)));
             }
-            return this.sortResult(this.indexData.filter(this.filterIndexData.bind(this)));
-        })();
-        this.totalItemCount = currentIndex.length;
-        return currentIndex.slice(start, this.scrollLimit);
+            else {
+                this.resultCache = this.sortResult(this.indexData.filter(this.filterIndexData.bind(this)));
+            }
+            this.resultCacheKey = resultCacheKey;
+        }
+
+        this.totalItemCount = this.resultCache.length;
+        return this.resultCache.slice(start, this.scrollLimit);
     }
 
     /** Returns a clean copy of the filterData for this tab. Initializes the tab if necessary. */
@@ -144,16 +153,14 @@ export class CompendiumBrowserTab {
         if (!this.templatePath) throw new Error(`Tab ${this.tabName} does not have a valid template path`);
 
         const indexData = this.getIndexData(start);
-        const liElements = [];
-        for (const entry of indexData) {
+        return Promise.all(indexData.map(async entry => {
             const htmlString = await foundry.applications.handlebars.renderTemplate(this.templatePath, {
                 entry,
                 filterData: this.filterData,
             });
             const html = this.#domParser.parseFromString(htmlString, "text/html");
-            liElements.push(html.body.firstElementChild);
-        }
-        return liElements;
+            return html.body.firstElementChild;
+        }));
     }
 
     /**
@@ -174,13 +181,15 @@ export class CompendiumBrowserTab {
                 }
                 case "class": {
                     const aClass = a.class.toLowerCase();
-                    const aClassIsClass = a.name === aClass;
+                    const aClassIsClass = sluggify(a.name) === aClass;
                     const bClass = b.class.toLowerCase();
-                    const bClassIsClass = b.name === bClass;
-                    if(aClassIsClass && bClassIsClass) return a.name.localeCompare(b.name, lang);
-                    if(aClassIsClass) return -1;
-                    if(bClassIsClass) return 1;
-                    if(aClass === bClass) return a.name.localeCompare(b.name, lang);
+                    const bClassIsClass = sluggify(b.name) === bClass;
+                    if(aClass === bClass) {
+                        if(aClassIsClass && bClassIsClass) return a.name.localeCompare(b.name, lang);
+                        if(aClassIsClass) return -1;
+                        if(bClassIsClass) return 1;
+                        return a.name.localeCompare(b.name, lang);
+                    }
                     return aClass.localeCompare(bClass, lang);
                 }
                 case "number": {

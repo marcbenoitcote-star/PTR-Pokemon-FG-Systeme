@@ -215,6 +215,23 @@ img.icon-svg {
 			}
 			section.content {
 				height: calc(100% - 50px);
+				position: relative;
+				.compendium-browser-loading {
+					position: absolute;
+					inset: 0;
+					z-index: 10;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+					gap: 0.75rem;
+					font-size: 1.1rem;
+					font-weight: bold;
+					background: rgba(236, 219, 235, 0.92);
+					i {
+						font-size: 2rem;
+					}
+				}
 				.tab.active {
 					height: 100%;
 					.compendium-browser-settings {
@@ -435,6 +452,21 @@ img.icon-svg {
 							padding: 0;
 							margin: 0;
 							margin-left: 0.5rem;
+							li.result-summary {
+								position: sticky;
+								top: 0;
+								z-index: 2;
+								min-height: 28px;
+								padding: 5px 8px;
+								list-style: none;
+								font-weight: bold;
+								background: rgba(236, 219, 235, 0.96);
+								border-bottom: 1px solid #bbb;
+								&.empty {
+									font-weight: normal;
+									font-style: italic;
+								}
+							}
 							li.item {
 								display: flex;
 								justify-content: start;

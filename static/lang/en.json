@@ -1274,6 +1274,9 @@
       "PackNotLoaded": "Compendium \"{pack}\" could not be loaded.",
       "Title": "Compendium Browser",
       "Hint": "Please select a tab to continue...",
+      "Loading": "Loading compendium data...",
+      "ResultsShown": "Showing {shown} of {total} results. Scroll to load more.",
+      "NoResults": "No matching entries. Check the filters and enabled compendium packs.",
       "CompendiumPacks": "Compendium Browser Packs",
       "FilterOptions": {
         "Source": "Source",

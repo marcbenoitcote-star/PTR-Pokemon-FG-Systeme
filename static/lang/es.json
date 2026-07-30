@@ -1043,6 +1043,9 @@
       "PackNotLoaded": "El compendio \"{pack}\" no se ha podido cargar.",
       "Title": "Buscador de compendios",
       "Hint": "Seleccione una pestaña para continuar...",
+      "Loading": "Cargando datos del compendio...",
+      "ResultsShown": "Mostrando {shown} de {total} resultados. Desplázate para cargar más.",
+      "NoResults": "No hay entradas coincidentes. Comprueba los filtros y los compendios activados.",
       "CompendiumPacks": "Buscador de Compendios",
       "FilterOptions": {
         "Source": "Fuente",

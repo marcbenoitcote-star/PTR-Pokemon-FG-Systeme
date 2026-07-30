@@ -18,6 +18,7 @@ class PackLoader {
         Item: {}
     };
     loadedSources = [];
+    loadedSourcesKey = null;
     loadedIndeces = {
         Actor: {},
         Item: {}
@@ -91,6 +92,7 @@ class PackLoader {
     reset() {
         this.loadedPacks = { Actor: {}, Item: {} };
         this.loadedSources = [];
+        this.loadedSourcesKey = null;
     }
 
     /**
@@ -138,6 +140,9 @@ class PackLoader {
      * @param {string[]} packs 
      */
     async #loadSources(packs) {
+        const sourceKey = [...new Set(packs)].sort().join("\u0000");
+        if (this.loadedSourcesKey === sourceKey) return;
+
         const progress = new Progress({ steps: packs.length });
         const loadedSources = new Set();
         const indexFields = ["system.details.source.value", "system.source.value"];
@@ -162,6 +167,7 @@ class PackLoader {
         progress.close(game.i18n.localize("PTU.CompendiumBrowser.ProgressBar.LoadingComplete"));
         const loadedSourcesArray = Array.from(loadedSources).sort();
         this.loadedSources = loadedSourcesArray;
+        this.loadedSourcesKey = sourceKey;
     }
 
     /**
@@ -385,11 +391,44 @@ class CompendiumBrowser extends Application {
         const currentTab = this.tabs[tabName];
 
         if (!currentTab.isInitialized) {
-            await currentTab.init();
+            this.#setLoadingState(true);
+            try {
+                await currentTab.init();
+            }
+            finally {
+                this.#setLoadingState(false);
+            }
             if (this.activeTab !== tabName) return;
         }
 
         await this.render(true, { focus: true });
+    }
+
+    #setLoadingState(isLoading) {
+        const content = this.element?.[0]?.querySelector("section.content");
+        if (!content) return;
+
+        const existing = content.querySelector(":scope > .compendium-browser-loading");
+        if (!isLoading) {
+            existing?.remove();
+            return;
+        }
+        if (existing) return;
+
+        const loading = document.createElement("div");
+        loading.className = "compendium-browser-loading";
+        loading.setAttribute("role", "status");
+        loading.setAttribute("aria-live", "polite");
+
+        const spinner = document.createElement("i");
+        spinner.className = "fa-solid fa-spinner fa-spin";
+        spinner.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.textContent = game.i18n.localize("PTU.CompendiumBrowser.Loading");
+
+        loading.append(spinner, label);
+        content.prepend(loading);
     }
 
     /**
@@ -855,6 +894,7 @@ class CompendiumBrowser extends Application {
             } else {
                 list.append(fragment);
             }
+            this.#updateResultSummary(list, currentTab);
 
             for (const dragDropHandler of this._dragDrop) {
                 dragDropHandler.bind(html);
@@ -866,6 +906,23 @@ class CompendiumBrowser extends Application {
                 this.#renderResultList({ replace: true });
             }
         }
+    }
+
+    #updateResultSummary(list, currentTab) {
+        let summary = list.querySelector(":scope > li.result-summary");
+        if (!summary) {
+            summary = document.createElement("li");
+            summary.className = "result-summary";
+            summary.setAttribute("aria-live", "polite");
+            list.prepend(summary);
+        }
+
+        const shown = list.querySelectorAll(":scope > li.item").length;
+        const total = currentTab.totalItemCount ?? 0;
+        summary.classList.toggle("empty", total === 0);
+        summary.textContent = total === 0
+            ? game.i18n.localize("PTU.CompendiumBrowser.NoResults")
+            : game.i18n.format("PTU.CompendiumBrowser.ResultsShown", { shown, total });
     }
 
     /**

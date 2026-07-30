@@ -176,7 +176,7 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
         return {
             checkboxes: {
                 class: {
-                    isExpanded: false,
+                    isExpanded: true,
                     label: "PTU.CompendiumBrowser.FilterOptions.Class",
                     options: {},
                     selected: []
@@ -223,4 +223,4 @@ export class CompendiumBrowserFeatsTab extends CompendiumBrowserTab {
             }
         }
     }
-} 
+}
