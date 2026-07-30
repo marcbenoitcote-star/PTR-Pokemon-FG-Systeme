@@ -51,10 +51,10 @@ identifiant.
    système.
 7. Avant d'ouvrir la partie principale, lancer une copie du monde et vérifier
    que le système affiché est `PTR - Pokemon FG Systeme` en version
-   `4.4.3.37-fg.6`.
+   `4.4.3.37-fg.7`.
 
 La release courante et ses fichiers peuvent aussi être consultés sur la page
-[`4.4.3.37-fg.6`](https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/tag/4.4.3.37-fg.6).
+[`4.4.3.37-fg.7`](https://github.com/marcbenoitcote-star/PTR-Pokemon-FG-Systeme/releases/tag/4.4.3.37-fg.7).
 
 ## Modules Pokemon FG requis
 
@@ -74,6 +74,67 @@ Foundry sont documentées dans
 Cette section conserve une trace lisible des ajouts, modifications et retraits
 propres à Pokemon FG. Le journal détaillé et chronologique reste disponible
 dans [`CHANGELOG-FG.md`](CHANGELOG-FG.md).
+
+### 4.4.3.37-fg.7 — Réduction des compendiums Feats et Poke Edges
+
+### Nettoyage finalisé — réduction du compendium PTR Poke Edges
+
+#### Ajouté
+
+- Archive Foundry réimportable contenant les Poke Edges retirés.
+- Outils `fg:prepare-poke-edge-archive`, `fg:prune-poke-edges` et
+  `fg:clean-archived-poke-edge-references` pour reproduire et contrôler le
+  nettoyage.
+- Rapport détaillé dans
+  [`docs/FG-POKE-EDGES-COMPENDIUM-REDUCTION-2026-07-30.md`](docs/FG-POKE-EDGES-COMPENDIUM-REDUCTION-2026-07-30.md).
+
+#### Modifié
+
+- Le compendium `PTR Poke Edges` contient maintenant 44 Poke Edges au lieu de
+  76.
+- Seuls les dossiers `Playtests`, `UDT` et tous leurs descendants sont
+  conservés.
+- 21 liens vers les anciens Poke Edges affichent maintenant leur nom plutôt
+  qu'un UUID devenu invalide.
+
+#### Retiré
+
+- 32 Poke Edges situés à la racine du compendium ont été archivés puis retirés
+  du pack système.
+
+### Nettoyage finalisé — réduction du compendium Feats
+
+#### Ajouté
+
+- Outil `npm run fg:prepare-feat-archive` produisant une archive Foundry
+  réimportable dans `Remove item` et un rapport d'audit local sur le Crucial X9.
+- Outil `npm run fg:prune-feats` appliquant le périmètre validé après création
+  et validation de l'archive.
+- Outil `npm run fg:clean-archived-feat-references` remplaçant les anciens liens
+  vers les Feats archivés par leurs noms lisibles.
+- Outil `npm run fg:list-removed-feats` régénérant la liste de contrôle complète
+  des 1 250 Feats présents dans l'archive.
+- Rapport détaillé dans
+  [`docs/FG-FEATS-COMPENDIUM-REDUCTION-2026-07-30.md`](docs/FG-FEATS-COMPENDIUM-REDUCTION-2026-07-30.md).
+
+#### Modifié
+
+- Le compendium `PTR Feats` contient maintenant 1 169 Feats au lieu de 2 419.
+- Les six arbres `[UDT]`, `1. General Feature`, Glitch Bender, Heartless,
+  Mentor, Messiah, Redeemer, Signer, Touched, Tyrant et Usurper sont conservés
+  avec leur contenu.
+- `Shield Proficiency` est déplacé dans `1. General Feature` afin de préserver
+  l'automatisation de `Stalwart Bastion [UDT]`.
+- 85 liens dans les Journals, Effects et References affichent maintenant le nom
+  de l'ancien Feat plutôt qu'un UUID devenu invalide.
+
+#### Retiré
+
+- 1 250 Feats hors périmètre et 78 dossiers devenus inutiles sont retirés du
+  pack système.
+- Les Feats retirés restent récupérables dans l'archive locale Foundry; cette
+  archive ne doit pas rester importée dans un monde si l'objectif est de
+  réduire son chargement.
 
 ### 4.4.3.37-fg.6 — Compendium Browser et démarrage des modules
 

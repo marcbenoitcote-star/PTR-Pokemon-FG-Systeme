@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/reference_icon.png",
   "system": {
     "origin": "Chef Recipes",
-    "effect": "Prerequisites: @UUID[Compendium.ptu.feats.Item.YAVPfEAYqLUdRFns]\nCost: $100\nEffect: You create @UUID[Compendium.ptu.items.Item.gKLH9MtGnLh0OPR4]. ",
+    "effect": "Prerequisites: Complex Aftertaste\nCost: $100\nEffect: You create @UUID[Compendium.ptu.items.Item.gKLH9MtGnLh0OPR4]. ",
     "snippet": "",
     "rules": [],
     "enabled": true,

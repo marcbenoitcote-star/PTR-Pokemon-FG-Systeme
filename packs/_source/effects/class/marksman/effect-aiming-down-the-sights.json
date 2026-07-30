@@ -6,7 +6,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "@Embed[Compendium.ptu.feats.Item.kVINbHKeyV5m4wL2]",
+    "effect": "Aiming Down The Sights",
     "snippet": "",
     "rules": [
       {

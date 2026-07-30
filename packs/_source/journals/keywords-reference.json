@@ -565,7 +565,7 @@
       "image": {},
       "text": {
         "format": 1,
-        "content": "<p>These Moves are Illusions, and may be ignored by Trainers with the @UUID[Compendium.ptu.feats.Item.nm2c856xToBdM9Yb]{Unveiled Sight} Feature.</p>"
+        "content": "<p>These Moves are Illusions, and may be ignored by Trainers with the Unveiled Sight Feature.</p>"
       },
       "video": {
         "controls": true,
