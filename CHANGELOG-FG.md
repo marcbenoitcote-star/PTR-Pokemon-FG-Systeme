@@ -3,6 +3,27 @@
 Ce journal décrit uniquement les changements propres à Pokemon FG. Les changements
 hérités du projet amont restent documentés dans son historique Git et ses releases.
 
+## 4.4.3.37-fg.7 - 2026-07-30
+
+- Réduction du compendium `PTR Poke Edges` de 76 à 44 entrées.
+- Conservation exclusive des dossiers `Playtests`, `UDT` et de leurs
+  descendants.
+- Archivage puis retrait des 32 Poke Edges présents à la racine.
+- Nettoyage de 21 références vers 9 Poke Edges archivés dans le Rulebook.
+- Ajout d'outils reproductibles pour archiver, retirer et auditer les Poke
+  Edges obsolètes.
+- Réduction du compendium `PTR Feats` de 2 419 à 1 169 Feats.
+- Conservation des six arbres `[UDT]`, de `1. General Feature` et des dossiers
+  virtuels Glitch Bender, Heartless, Mentor, Messiah, Redeemer, Signer,
+  Touched, Tyrant et Usurper.
+- Conservation de `Shield Proficiency` dans `1. General Feature`, car
+  `Stalwart Bastion [UDT]` l'accorde directement.
+- Archivage des 1 250 Feats retirés dans un export Foundry réimportable.
+- Retrait de 78 dossiers devenus inutiles et nettoyage de 85 références
+  textuelles vers les Feats archivés.
+- Ajout d'outils reproductibles de préparation, de nettoyage, d'audit et de
+  génération de la liste de contrôle complète des Feats retirés.
+
 ## 4.4.3.37-fg.6 - 2026-07-29
 
 - Réduction de l'archive système publiée de 160,38 Mio à 87,92 Mio lors de la

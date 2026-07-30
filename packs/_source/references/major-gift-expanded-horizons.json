@@ -4,7 +4,7 @@
   "img": "/systems/ptu/static/css/images/icons/reference_icon.png",
   "system": {
     "origin": "The Outsider Gifts",
-    "effect": "Prerequisites: @UUID[Compendium.ptu.references.Item.upHmZLokRIl9ndw4]\nStatic\nEffect: You gain either the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G] or @UUID[Compendium.ptu.capabilities.Item.bYwetISXI1HZMl3M] Capability. If you possess both of these from their respective Trainer Classes, you instead gain the @UUID[Compendium.ptu.feats.Item.gUEyA0axtWg8PVZF] Feature.",
+    "effect": "Prerequisites: @UUID[Compendium.ptu.references.Item.upHmZLokRIl9ndw4]\nStatic\nEffect: You gain either the @UUID[Compendium.ptu.capabilities.Item.Qy7Cft4o4FAbHQ8G] or @UUID[Compendium.ptu.capabilities.Item.bYwetISXI1HZMl3M] Capability. If you possess both of these from their respective Trainer Classes, you instead gain the Godslayer Feature.",
     "snippet": "",
     "rules": [],
     "enabled": true,

@@ -5,7 +5,7 @@
   "img": "/systems/ptu/static/css/images/icons/effect_icon.png",
   "system": {
     "origin": "",
-    "effect": "@Embed[Compendium.ptu.feats.Item.vguUuo9epqsU66ps]",
+    "effect": "Trick Shot",
     "snippet": "",
     "rules": [
       {
